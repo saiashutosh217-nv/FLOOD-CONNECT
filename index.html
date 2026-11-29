@@ -94,7 +94,6 @@
           <a href="#imd-msp" class="px-3 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-slate-800/60 transition"><i class="fa-solid fa-cloud-sun-rain mr-1.5 text-teal-400"></i>IMD Forecast</a>
           <a href="#ai-assistant" class="px-3 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-slate-800/60 transition"><i class="fa-solid fa-robot mr-1.5 text-purple-400"></i>AI Flood Predictor</a>
           <a href="#area-search" class="px-3 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-slate-800/60 transition"><i class="fa-solid fa-magnifying-glass-location mr-1.5 text-sky-400"></i>Local Search</a>
-          <a href="#dm-directory" class="px-3 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-slate-800/60 transition"><i class="fa-solid fa-building-user mr-1.5 text-sky-400"></i>Collectorates</a>
           <a href="#emergency" class="ml-2 px-3.5 py-2 rounded-lg text-xs font-bold text-white bg-rose-600 hover:bg-rose-500 transition shadow-lg shadow-rose-600/30 flex items-center gap-1.5">
             <i class="fa-solid fa-triangle-exclamation animate-bounce"></i> SOS
           </a>
@@ -610,43 +609,6 @@
     </div>
   </section>
 
-  <!-- ODISHA COLLECTORATES DIRECTORY -->
-  <section id="dm-directory" class="py-12 bg-slate-950 border-t border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
-        <div>
-          <div class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-400 uppercase tracking-wider mb-1">
-            <i class="fa-solid fa-building-user"></i> Administrative Escalation
-          </div>
-          <h2 class="text-2xl font-bold text-white">Odisha District Collectorate Directory</h2>
-          <p class="text-xs text-slate-400 mt-1">Official government email formats and district administrative web portals.</p>
-        </div>
-
-        <div class="w-full md:w-72">
-          <input type="text" id="stateDirectoryFilter" placeholder="Filter by district name..." class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500">
-        </div>
-      </div>
-
-      <div class="glass-card rounded-2xl border border-slate-800 overflow-hidden">
-        <div class="overflow-x-auto">
-          <table class="w-full text-left text-xs text-slate-300">
-            <thead class="bg-slate-900/90 uppercase text-[10px] font-bold text-slate-400 border-b border-slate-800">
-              <tr>
-                <th class="py-3.5 px-4">Odisha District</th>
-                <th class="py-3.5 px-4">Collector / DM Email Format</th>
-                <th class="py-3.5 px-4 text-center">Copy Action</th>
-                <th class="py-3.5 px-4">District Portal</th>
-              </tr>
-            </thead>
-            <tbody id="stateDirectoryRows" class="divide-y divide-slate-800/60">
-              <!-- Injected via JS -->
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- EMERGENCY SOS & EXPANDED CONTACTS GRID -->
   <section id="emergency" class="py-12 bg-rose-950/30 border-t border-rose-900/40 relative">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
@@ -1144,40 +1106,6 @@
         { day: 'Day 5', maxTemp: '31.0 °C', minTemp: '22.0 °C', rainProb: '30%', warning: 'Partly Cloudy Sky', icon: 'fa-cloud', alertColor: 'text-slate-400' }
       ];
 
-      // Odisha District Collectorates Directory
-      const odishaCollectors = [
-        { district: 'Angul', email: 'dm-angul@odisha.gov.in', portal: 'https://anugul.nic.in' },
-        { district: 'Balangir', email: 'dm-balangir@odisha.gov.in', portal: 'https://balangir.nic.in' },
-        { district: 'Balasore', email: 'dm-balasore@odisha.gov.in', portal: 'https://baleswar.nic.in' },
-        { district: 'Bargarh', email: 'dm-bargarh@odisha.gov.in', portal: 'https://bargarh.nic.in' },
-        { district: 'Bhadrak', email: 'dm-bhadrak@odisha.gov.in', portal: 'https://bhadrak.nic.in' },
-        { district: 'Boudh', email: 'dm-boudh@odisha.gov.in', portal: 'https://boudh.nic.in' },
-        { district: 'Cuttack', email: 'dm-cuttack@odisha.gov.in', portal: 'https://cuttack.nic.in' },
-        { district: 'Deogarh', email: 'dm-debagada@odisha.gov.in', portal: 'https://deogarh.nic.in' },
-        { district: 'Dhenkanal', email: 'dm-dhenkanal@odisha.gov.in', portal: 'https://dhenkanal.nic.in' },
-        { district: 'Gajapati', email: 'dm-gajapati@odisha.gov.in', portal: 'https://gajapati.nic.in' },
-        { district: 'Ganjam', email: 'dm-ganjam@odisha.gov.in', portal: 'https://ganjam.nic.in' },
-        { district: 'Jagatsinghpur', email: 'dm-jagatsinghpur@odisha.gov.in', portal: 'https://jagatsinghpur.nic.in' },
-        { district: 'Jajpur', email: 'dm-jajpur@odisha.gov.in', portal: 'https://jajpur.nic.in' },
-        { district: 'Jharsuguda', email: 'dm-jharsuguda@odisha.gov.in', portal: 'https://jharsuguda.nic.in' },
-        { district: 'Kalahandi', email: 'dm-kalahandi@odisha.gov.in', portal: 'https://kalahandi.nic.in' },
-        { district: 'Kandhamal', email: 'dm-kandhamal@odisha.gov.in', portal: 'https://kandhamal.nic.in' },
-        { district: 'Kendrapara', email: 'dm-kendrapara@odisha.gov.in', portal: 'https://kendrapara.nic.in' },
-        { district: 'Keonjhar', email: 'dm-keonjhar@odisha.gov.in', portal: 'https://kendujhar.nic.in' },
-        { district: 'Khordha', email: 'dm-khordha@odisha.gov.in', portal: 'https://khordha.nic.in' },
-        { district: 'Koraput', email: 'dm-koraput@odisha.gov.in', portal: 'https://koraput.nic.in' },
-        { district: 'Malkangiri', email: 'dm-malkangiri@odisha.gov.in', portal: 'https://malkangiri.nic.in' },
-        { district: 'Mayurbhanj', email: 'dm-mayurbhanj@odisha.gov.in', portal: 'https://mayurbhanj.nic.in' },
-        { district: 'Nabarangpur', email: 'dm-nabarangpur@odisha.gov.in', portal: 'https://nabarangpur.nic.in' },
-        { district: 'Nayagarh', email: 'dm-nayagada@odisha.gov.in', portal: 'https://nayagarh.nic.in' },
-        { district: 'Nuapada', email: 'dm-nuapada@odisha.gov.in', portal: 'https://nuapada.nic.in' },
-        { district: 'Puri', email: 'dm-puri@odisha.gov.in', portal: 'https://puri.nic.in' },
-        { district: 'Rayagada', email: 'dm-rayagada@odisha.gov.in', portal: 'https://rayagada.nic.in' },
-        { district: 'Sambalpur', email: 'dm-sambalpur@odisha.gov.in', portal: 'https://sambalpur.nic.in' },
-        { district: 'Subarnapur', email: 'dm-subarnapur@odisha.gov.in', portal: 'https://subarnapur.nic.in' },
-        { district: 'Sundargarh', email: 'dm-sundargarh@odisha.gov.in', portal: 'https://sundargarh.nic.in' }
-      ];
-
       let activeDamId = 'hirakud';
 
       // 100% WORKING POPUP GATEWAY FUNCTION FOR IMD BHUBANESWAR
@@ -1468,31 +1396,6 @@
         renderGisDamList();
         updateGoogleMap(dam);
       };
-
-      // Render Collectorates
-      function renderCollectors(filter = '') {
-        const tbody = document.getElementById('stateDirectoryRows');
-        if (!tbody) return;
-        const filtered = odishaCollectors.filter(c => c.district.toLowerCase().includes(filter.toLowerCase()));
-        tbody.innerHTML = filtered.map(c => `
-          <tr class="hover:bg-slate-900/60 transition">
-            <td class="py-3 px-4 font-bold text-white">${c.district}</td>
-            <td class="py-3 px-4 font-mono text-sky-400">${c.email}</td>
-            <td class="py-3 px-4 text-center">
-              <button onclick="navigator.clipboard.writeText('${c.email}'); alert('Copied ${c.email}');" class="px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded border border-slate-700 text-[10px]">
-                <i class="fa-solid fa-copy"></i> Copy
-              </button>
-            </td>
-            <td class="py-3 px-4"><a href="${c.portal}" target="_blank" class="text-sky-400 hover:underline"><i class="fa-solid fa-external-link-alt text-[10px] mr-1"></i>Visit Portal</a></td>
-          </tr>
-        `).join('');
-      }
-      renderCollectors();
-
-      document.getElementById('stateDirectoryFilter').addEventListener('input', (e) => {
-        renderCollectors(e.target.value);
-      });
-
       // Area Search
       const allIndexedAreas = [];
       damsData.forEach(dam => {
