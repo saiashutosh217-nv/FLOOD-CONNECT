@@ -62,12 +62,18 @@
 
   <!-- TOP BANNER -->
   <div id="topBanner" class="bg-emerald-950/90 border-b border-emerald-500/30 text-emerald-300 px-4 py-2 text-xs md:text-sm font-medium flex justify-between items-center transition-all duration-300 sticky top-0 z-50">
-    <div class="max-w-7xl mx-auto w-full flex items-center justify-between">
+    <div class="max-w-7xl mx-auto w-full flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5">
         <span class="pulse-online bg-emerald-400"></span>
         <span id="bannerStatusText">Odisha IMD BBSR Nowcast & District Warning Feeds Active · Real-Time SCADA Telemetry Online.</span>
       </div>
-      <div id="bannerClock" class="text-xs text-emerald-400/80 font-mono hidden sm:block"></div>
+      <div class="flex items-center gap-3">
+        <div class="inline-flex rounded-lg bg-emerald-900/70 border border-emerald-500/40 p-0.5 text-[11px] font-bold">
+          <button type="button" id="langBtnEn" onclick="setLanguage('en')" class="px-2 py-0.5 rounded-md bg-emerald-400 text-slate-950 transition">EN</button>
+          <button type="button" id="langBtnOr" onclick="setLanguage('or')" class="px-2 py-0.5 rounded-md text-emerald-200 hover:text-white transition">ଓଡ଼ିଆ</button>
+        </div>
+        <div id="bannerClock" class="text-xs text-emerald-400/80 font-mono hidden sm:block"></div>
+      </div>
     </div>
   </div>
 
@@ -1106,6 +1112,213 @@
         { day: 'Day 5', maxTemp: '31.0 °C', minTemp: '22.0 °C', rainProb: '30%', warning: 'Partly Cloudy Sky', icon: 'fa-cloud', alertColor: 'text-slate-400' }
       ];
 
+      // ODIA TRANSLATIONS (EN <-> OR)
+      const orTextMap = {
+        'Odisha IMD BBSR Nowcast & District Warning Feeds Active · Real-Time SCADA Telemetry Online.': 'ଓଡ଼ିଶା IMD BBSR ନାଓକାଷ୍ଟ ଏବଂ ଜିଲ୍ଲା ସତର୍କତା ଫିଡ୍ ସକ୍ରିୟ · ରିଅଲ୍-ଟାଇମ୍ SCADA ଟେଲିମେଟ୍ରି ଅନଲାଇନ୍ ।',
+        'Odisha Hydrological Telemetry & Weather MSP Grid': 'ଓଡ଼ିଶା ଜଳବିଜ୍ଞାନ ଟେଲିମେଟ୍ରି ଏବଂ ପାଣିପାଗ MSP ଗ୍ରୀଡ୍',
+        'IMD Nowcast & Warnings': 'IMD ନାଓକାଷ୍ଟ ଏବଂ ସତର୍କତା',
+        'GIS Risk Map': 'GIS ବିପଦ ମାନଚିତ୍ର',
+        'Telemetry & Gates': 'ଟେଲିମେଟ୍ରି ଏବଂ ଗେଟ୍',
+        'IMD Forecast': 'IMD ପୂର୍ବାନୁମାନ',
+        'AI Flood Predictor': 'AI ବନ୍ୟା ପୂର୍ବାନୁମାନକାରୀ',
+        'Local Search': 'ସ୍ଥାନୀୟ ସନ୍ଧାନ',
+        'SOS': 'SOS',
+        'Integrated Odisha Dam SCADA & IMD Meteorological Grid': 'ସମନ୍ୱିତ ଓଡ଼ିଶା ବନ୍ଧ SCADA ଏବଂ IMD ପାଣିପାଗ ଗ୍ରୀଡ୍',
+        'Odisha 10 Major Dams,': 'ଓଡ଼ିଶାର ୧୦ ପ୍ରମୁଖ ବନ୍ଧ,',
+        'IMD MSP & AI Predictive Hydrology': 'IMD MSP ଏବଂ AI ପୂର୍ବାନୁମାନିକ ଜଳବିଜ୍ଞାନ',
+        'Real-time telemetry across 10 major Odisha reservoirs linked with live IMD regional weather feeds, automated 7-day hydrographs, high-resolution GIS maps, and an AI predictive disaster engine.': 'ଲାଇଭ୍ IMD ଆଞ୍ଚଳିକ ପାଣିପାଗ ଫିଡ୍, ସ୍ୱୟଂଚାଳିତ ୭-ଦିନ ହାଇଡ୍ରୋଗ୍ରାଫ୍, ଉଚ୍ଚ-ରିଜୋଲ୍ୟୁସନ୍ GIS ମାନଚିତ୍ର ଏବଂ AI ବିପର୍ଯ୍ୟୟ ପୂର୍ବାନୁମାନ ଇଞ୍ଜିନ୍ ସହିତ ସଂଯୁକ୍ତ ୧୦ ପ୍ରମୁଖ ଓଡ଼ିଶା ଜଳଭଣ୍ଡାରର ରିଅଲ୍-ଟାଇମ୍ ଟେଲିମେଟ୍ରି ।',
+        'Odisha Dams': 'ଓଡ଼ିଶା ବନ୍ଧ',
+        'Indexed Villages': 'ସୂଚୀବଦ୍ଧ ଗ୍ରାମ',
+        'Nowcast & Warn': 'ନାଓକାଷ୍ଟ ଏବଂ ସତର୍କ',
+        'AI Grid': 'AI ଗ୍ରୀଡ୍',
+        'Spillway Predictor': 'ସ୍ପିଲୱେ ପୂର୍ବାନୁମାନକାରୀ',
+        'NORMAL': 'ସାଧାରଣ',
+        'WATCH': 'ସତର୍କ',
+        'ALARM': 'ବିପଦ ସଙ୍କେତ',
+        'Current Water Elevation': 'ବର୍ତ୍ତମାନ ଜଳ ସ୍ତର',
+        '78% Reservoir Filled': '୭୮% ଜଳଭଣ୍ଡାର ପୂର୍ଣ୍ଣ',
+        'Inflow': 'ପ୍ରବେଶ (Inflow)',
+        'Outflow': 'ନିଷ୍କାସନ (Outflow)',
+        'SCADA Spillway Gates': 'SCADA ସ୍ପିଲୱେ ଗେଟ୍',
+        '3 / 12 Open': '୩ / ୧୨ ଖୋଲା',
+        'Official IMD Meteorological Centre Bhubaneswar Gateway': 'ଅଧିକೃತ IMD ପାଣିପାଗ କେନ୍ଦ୍ର ଭୁବନେଶ୍ୱର ଗେଟୱେ',
+        'Live District Nowcast & Weather Warnings': 'ଲାଇଭ୍ ଜିଲ୍ଲା ନାଓକାଷ୍ଟ ଏବଂ ପାଣିପାଗ ସତର୍କତା',
+        'Direct integration with Meteorological Centre Bhubaneswar (MC ID: 10) for severe weather warnings, lightning alerts, and flash flood updates.': 'ପ୍ରବଳ ପାଣିପାଗ ସତର୍କତା, ବଜ୍ରପାତ ସତର୍କବାଣୀ ଏବଂ ଆକସ୍ମିକ ବନ୍ୟା ଅପଡେଟ୍ ପାଇଁ ପାଣିପାଗ କେନ୍ଦ୍ର ଭୁବନେଶ୍ୱର (MC ID: 10) ସହିତ ସିଧାସଳଖ ସଂଯୋଗ ।',
+        'Launch IMD Warnings Window': 'IMD ସତର୍କତା ୱିଣ୍ଡୋ ଖୋଲନ୍ତୁ',
+        'Launch IMD Nowcast Window': 'IMD ନାଓକାଷ୍ଟ ୱିଣ୍ଡୋ ଖୋଲନ୍ତୁ',
+        'IMD Bhubaneswar Nowcast': 'IMD ଭୁବନେଶ୍ୱର ନାଓକାଷ୍ଟ',
+        'Short-range hourly severe weather updates (3-hour valid window)': 'ସ୍ୱଳ୍ପ-ଅବଧି ଘଣ୍ଟାୱାରୀ ପ୍ରବଳ ପାଣିପାଗ ଅପଡେଟ୍ (୩-ଘଣ୍ଟା ବୈଧ)',
+        'Real-time Doppler weather radar updates, thunderstorm intensity, localized intense rainfall, gusty winds, and lightning alerts across all 30 Odisha districts.': 'ଓଡ଼ିଶାର ସମସ୍ତ ୩୦ ଜିଲ୍ଲାରେ ଡପଲର୍ ପାଣିପାଗ ରାଡାର୍ ଅପଡେଟ୍, ଘଡ଼ଘଡ଼ି ତୀବ୍ରତା, ପ୍ରବଳ ବର୍ଷା, ପବନ ଏବଂ ବଜ୍ରପାତ ସତର୍କବାଣୀ ।',
+        'Open Live Nowcast Portal': 'ଲାଇଭ୍ ନାଓକାଷ୍ଟ ପୋର୍ଟାଲ୍ ଖୋଲନ୍ତୁ',
+        'IMD District-Wise Warnings': 'IMD ଜିଲ୍ଲାୱାରୀ ସତର୍କତା',
+        'Official 5-Day color-coded meteorological warnings': 'ଅଧିକೃತ ୫-ଦିନ ରଙ୍ଗ-କୋଡେଡ୍ ପାଣିପାଗ ସତର୍କତା',
+        'Standard Red (Take Action), Orange (Be Prepared), Yellow (Be Updated), and Green (No Warning) advisories for low-pressure depressions, cyclones, and heavy rain spells.': 'ଲଘୁଚାପ, ବାତ୍ୟା ଏବଂ ପ୍ରବଳ ବର୍ଷା ପାଇଁ ଲାଲ୍, କମଳା, ହଳଦିଆ ଏବଂ ସବୁଜ ପରାମର୍ଶ ।',
+        'Open District Warnings Portal': 'ଜିଲ୍ଲା ସତର୍କତା ପୋର୍ଟାଲ୍ ଖୋଲନ୍ତୁ',
+        'Live Odisha District Warning Matrix (Active Telemetry Cache)': 'ଲାଇଭ୍ ଓଡ଼ିଶା ଜିଲ୍ଲା ସତର୍କତା ମାଟ୍ରିକ୍ସ (ସକ୍ରିୟ ଟେଲିମେଟ୍ରି କ୍ୟାଚ୍)',
+        'Synchronized with Meteorological Centre Bhubaneswar feed': 'ପାଣିପାଗ କେନ୍ଦ୍ର ଭୁବନେଶ୍ୱର ଫିଡ୍ ସହିତ ସମନ୍ୱିତ',
+        'Government Portal Security Protection (CORS / Frame Embed Safeguard):': 'ସରକାରୀ ପୋର୍ଟାଲ୍ ସୁରକ୍ଷା ବ୍ୟବସ୍ଥା (CORS / Frame Embed Safeguard):',
+        'The official IMD server strictly transmits': 'ଅଧିକೃತ IMD ସର୍ଭର କଡ଼ାକଡ଼ି ଭାବରେ ପଠାଏ',
+        'to prevent clickjacking. Our integrated gateway uses dedicated standalone popup routines to guarantee 100% uninterrupted access across all web and mobile browsers.': 'କ୍ଲିକ୍‌ଜ୍ୟାକିଂ ରୋକିବା ପାଇଁ । ଆମର ଗେଟୱେ ସମସ୍ତ ୱେବ୍ ଏବଂ ମୋବାଇଲ୍ ବ୍ରାଉଜରରେ ୧୦୦% ନିରବଚ୍ଛିନ୍ନ ପ୍ରବେଶ ପାଇଁ ପୃଥକ୍ ପପ୍-ଅପ୍ ବ୍ୟବହାର କରେ ।',
+        'Coastal Odisha': 'ଉପକୂଳ ଓଡ଼ିଶା',
+        'Puri, Jagatsinghpur, Balasore': 'ପୁରୀ, ଜଗତସିଂହପୁର, ବାଲେଶ୍ୱର',
+        'Light to Moderate Showers': 'ହାଲୁକାରୁ ମଧ୍ୟମ ବର୍ଷା',
+        'Western Odisha': 'ପଶ୍ଚିମ ଓଡ଼ିଶା',
+        'Sambalpur, Bargarh, Balangir': 'ସମ୍ବଲପୁର, ବରଗଡ଼, ବଲାଙ୍ଗୀର',
+        'No Severe Weather Warning': 'କୌଣସି ପ୍ରବଳ ପାଣିପାଗ ସତର୍କତା ନାହିଁ',
+        'Southern Odisha': 'ଦକ୍ଷିଣ ଓଡ଼ିଶା',
+        'Koraput, Malkangiri, Rayagada': 'କୋରାପୁଟ, ମାଲକାନଗିରି, ରାୟଗଡ଼ା',
+        'Thunderstorm with Lightning': 'ବଜ୍ରପାତ ସହିତ ଘଡ଼ଘଡ଼ି',
+        'Northern Odisha': 'ଉତ୍ତର ଓଡ଼ିଶା',
+        'Mayurbhanj, Keonjhar, Sundargarh': 'ମୟୂରଭଞ୍ଜ, କେନ୍ଦୁଝର, ସୁନ୍ଦରଗଡ଼',
+        'Partly Cloudy / Light Rain': 'ଆଂଶିକ ମେଘୁଆ / ହାଲୁକା ବର୍ଷା',
+        'Live GIS Reservoir Explorer': 'ଲାଇଭ୍ GIS ଜଳଭଣ୍ଡାର ଅନୁସନ୍ଧାନକାରୀ',
+        'Google Maps Interactive Dam Monitoring': 'ଗୁଗଲ୍ ମ୍ୟାପ୍ ଇଣ୍ଟରାକ୍ଟିଭ୍ ବନ୍ଧ ନିରୀକ୍ଷଣ',
+        'Select any of the 10 major Odisha dams to instantly fly to its satellite coordinates, or open full directions.': 'ସାଟେଲାଇଟ୍ ସ୍ଥାନାଙ୍କ ଦେଖିବା କିମ୍ବା ସମ୍ପୂର୍ଣ୍ଣ ଦିଗ ଖୋଲିବା ପାଇଁ ୧୦ଟି ପ୍ରମୁଖ ଓଡ଼ିଶା ବନ୍ଧ ମଧ୍ୟରୁ ଯେକୌଣସି ଗୋଟିଏ ବାଛନ୍ତୁ ।',
+        'Open In Google Maps App': 'ଗୁଗଲ୍ ମ୍ୟାପ୍ ଆପ୍‌ରେ ଖୋଲନ୍ତୁ',
+        'Monitored Reservoirs': 'ନିରୀକ୍ଷିତ ଜଳଭଣ୍ଡାର',
+        '10 Stations Active': '୧୦ ଷ୍ଟେସନ୍ ସକ୍ରିୟ',
+        'SCADA Spillway Telemetry & Hydrograph Trends': 'SCADA ସ୍ପିଲୱେ ଟେଲିମେଟ୍ରି ଏବଂ ହାଇଡ୍ରୋଗ୍ରାଫ୍ ଧାରା',
+        'Select a dam to analyze 7-day inflow hydrographs, water level alerts, and real-time gate opening metrics.': '୭-ଦିନ ପ୍ରବେଶ ହାଇଡ୍ରୋଗ୍ରାଫ୍, ଜଳ ସ୍ତର ସତର୍କତା ଏବଂ ଗେଟ୍ ଖୋଲିବା ତଥ୍ୟ ବିଶ୍ଳେଷଣ ପାଇଁ ଏକ ବନ୍ଧ ବାଛନ୍ତୁ ।',
+        '7-Day Inflow Hydrograph (SCADA Sensor Feed)': '୭-ଦିନ ପ୍ରବେଶ ହାଇଡ୍ରୋଗ୍ରାଫ୍ (SCADA ସେନ୍ସର୍ ଫିଡ୍)',
+        'Measured in cusecs over 168 hours': '୧୬୮ ଘଣ୍ଟା ଧରି କ୍ୟୁସେକ୍‌ରେ ମାପ କରାଯାଇଛି',
+        'Live Telemetry': 'ଲାଇଭ୍ ଟେଲିମେଟ୍ରି',
+        'SCADA Spillway Gate Status & Discharge Rates': 'SCADA ସ୍ପିଲୱେ ଗେଟ୍ ସ୍ଥିତି ଏବଂ ନିଷ୍କାସନ ହାର',
+        'Engineering Specifications': 'ଯାନ୍ତ୍ରିକ ବିବରଣୀ',
+        'IMD Meteorological Service Provider (MSP)': 'IMD ପାଣିପାଗ ସେବା ପ୍ରଦାନକାରୀ (MSP)',
+        'Odisha Daily Weather Forecast & Rainfall MSP Data': 'ଓଡ଼ିଶା ଦୈନିକ ପାଣିପାଗ ପୂର୍ବାନୁମାନ ଏବଂ ବର୍ଷା MSP ତଥ୍ୟ',
+        'Official daily forecasts, precipitation intensity, relative humidity, and warning alerts across all 10 dam regions.': 'ସମସ୍ତ ୧୦ ବନ୍ଧ ଅଞ୍ଚଳର ଅଧିକୃତ ଦୈନିକ ପୂର୍ବାନୁମାନ, ବର୍ଷା ତୀବ୍ରତା, ଆର୍ଦ୍ରତା ଏବଂ ସତର୍କବାଣୀ ।',
+        'MSP Source:': 'MSP ଉତ୍ସ:',
+        'IMD Meteorological Centre Bhubaneswar': 'IMD ପାଣିପାଗ କେନ୍ଦ୍ର ଭୁବନେଶ୍ୱର',
+        '5-Day Regional Meteorological Forecast': '୫-ଦିନ ଆଞ୍ଚଳିକ ପାଣିପାଗ ପୂର୍ବାନୁମାନ',
+        'Updated: Today, 08:30 IST': 'ଅପଡେଟ୍: ଆଜି, ସକାଳ ୦୮:୩୦ IST',
+        'Machine Learning Predictive Engine': 'ମେସିନ୍ ଲର୍ଣ୍ଣିଂ ପୂର୍ବାନୁମାନ ଇଞ୍ଜିନ୍',
+        'AI Flood Hydrology Predictor': 'AI ବନ୍ୟା ଜଳବିଜ୍ଞାନ ପୂର୍ବାନୁମାନକାରୀ',
+        'Our AI model cross-evaluates real-time SCADA reservoir water levels, upstream inflow rates, and IMD precipitation forecast data to predict spillway opening likelihood and downstream flood arrival timelines.': 'ସ୍ପିଲୱେ ଗେଟ୍ ଖୋଲିବା ସମ୍ଭାବନା ଏବଂ ତଳମୁଣ୍ଡ ବନ୍ୟା ସମୟ ପୂର୍ବାନୁମାନ ପାଇଁ ଆମର AI ମଡେଲ୍ SCADA ଜଳ ସ୍ତର, ପ୍ରବେଶ ହାର ଏବଂ IMD ବର୍ଷା ତଥ୍ୟକୁ ବିଶ୍ଳେଷଣ କରେ ।',
+        'Active Model Parameters:': 'ସକ୍ରିୟ ମଡେଲ୍ ପାରାମିଟର:',
+        'Upstream Catchment Saturation Index': 'ଉପରମୁଣ୍ଡ ଜଳଧାରଣ ପରିପୃକ୍ତତା ସୂଚକାଙ୍କ',
+        '24-Hour IMD Rainfall Forecast (mm)': '୨୪-ଘଣ୍ଟା IMD ବର୍ଷା ପୂର୍ବାନୁମାନ (mm)',
+        'Reservoir Storage Safety Threshold (%)': 'ଜଳଭଣ୍ଡାର ସଂରକ୍ଷଣ ସୁରକ୍ଷା ସୀମା (%)',
+        'Downstream River Discharge Velocity': 'ତଳମୁଣ୍ଡ ନଦୀ ନିଷ୍କାସନ ବେଗ',
+        'Flood AI Predictive Console': 'ବନ୍ୟା AI ପୂର୍ବାନୁମାନ କନ୍‌ସୋଲ୍',
+        'Select Dam & Expected Rainfall to Run Simulation': 'ସିମୁଲେସନ୍ ଚଳାଇବା ପାଇଁ ବନ୍ଧ ଏବଂ ସମ୍ଭାବ୍ୟ ବର୍ଷା ବାଛନ୍ତୁ',
+        'Target Odisha Dam': 'ଲକ୍ଷ୍ୟ ଓଡ଼ିଶା ବନ୍ଧ',
+        'IMD Projected Rainfall (24 hrs)': 'IMD ଆକଳିତ ବର୍ଷା (୨୪ ଘଣ୍ଟା)',
+        'Light Rain (10 mm)': 'ହାଲୁକା ବର୍ଷା (୧୦ mm)',
+        'Moderate Rain (45 mm)': 'ମଧ୍ୟମ ବର୍ଷା (୪୫ mm)',
+        'Heavy Rain (120 mm)': 'ପ୍ରବଳ ବର୍ଷା (୧୨୦ mm)',
+        'Very Heavy Cyclone Rain (250 mm)': 'ଅତି ପ୍ରବଳ ବାତ୍ୟା ବର୍ଷା (୨୫୦ mm)',
+        'Generate AI Hydrological Forecast': 'AI ଜଳବିଜ୍ଞାନ ପୂର୍ବାନୁମାନ ପ୍ରସ୍ତୁତ କରନ୍ତୁ',
+        'Click above to compute AI predictive flood risk for the selected reservoir...': 'ବାଛିଥିବା ଜଳଭଣ୍ଡାର ପାଇଁ AI ବନ୍ୟା ବିପଦ ଗଣନା କରିବାକୁ ଉପରେ କ୍ଲିକ୍ କରନ୍ତୁ...',
+        'Spatial Search Engine': 'ସ୍ଥାନିକ ସନ୍ଧାନ ଇଞ୍ଜିନ୍',
+        'Odisha Local Area & Village Flood Risk Checker': 'ଓଡ଼ିଶା ସ୍ଥାନୀୟ ଅଞ୍ଚଳ ଏବଂ ଗ୍ରାମ ବନ୍ୟା ବିପଦ ଯାଞ୍ଚକାରୀ',
+        'Search indexed villages, blocks, and urban zones across all 10 Odisha dam river basins to check safety status.': 'ସୁରକ୍ଷା ସ୍ଥିତି ଜାଣିବା ପାଇଁ ୧୦ଟି ଓଡ଼ିଶା ବନ୍ଧ ନଦୀ ଅବବାହିକାର ଗ୍ରାମ, ବ୍ଲକ୍ ଏବଂ ସହରାଞ୍ଚଳ ସନ୍ଧାନ କରନ୍ତୁ ।',
+        'Type Village or Town Name': 'ଗ୍ରାମ କିମ୍ବା ସହରର ନାମ ଲେଖନ୍ତୁ',
+        'Check Risk Status': 'ବିପଦ ସ୍ଥିତି ଯାଞ୍ଚ କରନ୍ତୁ',
+        'Clear': 'ସଫା କରନ୍ତୁ',
+        'Nearby Indexed Areas (': 'ନିକଟସ୍ଥ ସୂଚୀବଦ୍ଧ ଅଞ୍ଚଳ (',
+        'Dam:': 'ବନ୍ଧ:',
+        'Immediate Crisis Response': 'ତୁରନ୍ତ ସଙ୍କଟ ପ୍ରତିକ୍ରିୟା',
+        'Emergency Flood & Disaster Response Helpline Numbers': 'ଜରୁରୀକାଳୀନ ବନ୍ୟା ଏବଂ ବିପର୍ଯ୍ୟୟ ପ୍ରତିକ୍ରିୟା ହେଲ୍ପଲାଇନ୍ ନମ୍ବର',
+        'Direct emergency command helplines for ODRAF, OSDMA, NDRF, Fire Services, Police, and Medical Emergency Response across Odisha.': 'ସମସ୍ତ ଓଡ଼ିଶାରେ ODRAF, OSDMA, NDRF, ଅଗ୍ନିଶମ ସେବା, ପୋଲିସ୍ ଏବଂ ଚିକିତ୍ସା ଜରୁରୀକାଳୀନ ହେଲ୍ପଲାଇନ୍ ।',
+        'Flood Preparedness Checklist': 'ବନ୍ୟା ପ୍ରସ୍ତୁତି ତାଲିକା',
+        'Identify designated flood/cyclone shelter route': 'ନିର୍ଦ୍ଦିଷ୍ଟ ବନ୍ୟା/ବାତ୍ୟା ଆଶ୍ରୟସ୍ଥଳ ରାସ୍ତା ଚିହ୍ନଟ କରନ୍ତୁ',
+        'Pack waterproof kit with essential documents & medicines': 'ଜରୁରୀ କାଗଜପତ୍ର ଏବଂ ଔଷଧ ସହିତ ୱାଟରପ୍ରୁଫ୍ କିଟ୍ ରଖନ୍ତୁ',
+        'Store 72-hour clean water & dry food supply': '୭୨-ଘଣ୍ଟା ପିଇବା ପାଣି ଏବଂ ଶୁଖିଲା ଖାଦ୍ୟ ସାଇତି ରଖନ୍ତୁ',
+        'Verified Emergency Services Helpline Directory': 'ପ୍ରମାଣିତ ଜରୁରୀକାଳୀନ ସେବା ହେଲ୍ପଲାଇନ୍ ନିର୍ଦ୍ଦେଶିକା',
+        'ODRAF (Disaster Rapid Action)': 'ODRAF (ବିପର୍ଯ୍ୟୟ ତ୍ୱରିତ କାର୍ଯ୍ୟ)',
+        'Odisha Aquatic & Flood Rescue': 'ଓଡ଼ିଶା ଜଳ ଓ ବନ୍ୟା ଉଦ୍ଧାର',
+        'Call ODRAF HQ': 'ODRAF HQ କୁ କଲ୍ କରନ୍ତୁ',
+        'OSDMA (Disaster Management)': 'OSDMA (ବିପର୍ଯ୍ୟୟ ପରିଚାଳନା)',
+        'State Disaster Control Room': 'ରାଜ୍ୟ ବିପର୍ଯ୍ୟୟ ନିୟନ୍ତ୍ରଣ କକ୍ଷ',
+        'Call OSDMA (1070)': 'OSDMA (୧୦୭୦) କୁ କଲ୍ କରନ୍ତୁ',
+        'NDRF (3rd Bn Mundali)': 'NDRF (୩ୟ ବାଟାଲିୟନ୍ ମୁଣ୍ଡଳୀ)',
+        'National Disaster Response Force': 'ଜାତୀୟ ବିପର୍ଯ୍ୟୟ ପ୍ରତିକ୍ରିୟା ବଳ',
+        'Call NDRF Mundali': 'NDRF ମୁଣ୍ଡଳୀକୁ କଲ୍ କରନ୍ତୁ',
+        'Fire & Emergency Services': 'ଅଗ୍ନିଶମ ଏବଂ ଜରୁରୀକାଳୀନ ସେବା',
+        'Odisha Fire HQ Control': 'ଓଡ଼ିଶା ଅଗ୍ନିଶମ ମୁଖ୍ୟାଳୟ ନିୟନ୍ତ୍ରଣ',
+        'Call Fire SOS (101)': 'ଅଗ୍ନିଶମ SOS (୧୦୧) କୁ କଲ୍ କରନ୍ତୁ',
+        'Police Emergency Control': 'ପୋଲିସ୍ ଜରୁରୀକାଳୀନ ନିୟନ୍ତ୍ରଣ',
+        'Unified State Command Line': 'ଏକୀକୃତ ରାଜ୍ୟ କମାଣ୍ଡ ଲାଇନ୍',
+        'Call Police SOS (112)': 'ପୋଲିସ୍ SOS (୧୧୨) କୁ କଲ୍ କରନ୍ତୁ',
+        'Medical & Ambulance': 'ଚିକିତ୍ସା ଏବଂ ଆମ୍ବୁଲାନ୍ସ',
+        '24/7 Medical Trauma Line': '୨୪/୭ ଚିକିତ୍ସା ଟ୍ରମା ଲାଇନ୍',
+        'Call Ambulance (108)': 'ଆମ୍ବୁଲାନ୍ସ (୧୦୮) କୁ କଲ୍ କରନ୍ତୁ',
+        'Telemetry, GIS & AI Hydrology System': 'ଟେଲିମେଟ୍ରି, GIS ଏବଂ AI ଜଳବିଜ୍ଞାନ ସିଷ୍ଟମ୍',
+        'Designed for Public Safety.': 'ଜନସାଧାରଣଙ୍କ ସୁରକ୍ଷା ପାଇଁ ନିର୍ମିତ ।'
+      };
+
+      const enTextMap = {};
+      const textNodeOriginals = new Map();
+      const attrOriginals = new Map();
+
+      function captureOriginals() {
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        let node;
+        while ((node = walker.nextNode())) {
+          const parentTag = node.parentElement ? node.parentElement.tagName : '';
+          if (parentTag === 'SCRIPT' || parentTag === 'STYLE') continue;
+          const raw = node.nodeValue;
+          const trimmed = raw.trim();
+          if (trimmed && orTextMap[trimmed]) {
+            textNodeOriginals.set(node, raw);
+            enTextMap[orTextMap[trimmed]] = trimmed;
+          }
+        }
+        document.querySelectorAll('[placeholder], [title]').forEach(el => {
+          const ph = el.getAttribute('placeholder');
+          const ti = el.getAttribute('title');
+          if (ph) attrOriginals.set(el, { ...(attrOriginals.get(el) || {}), placeholder: ph });
+          if (ti) attrOriginals.set(el, { ...(attrOriginals.get(el) || {}), title: ti });
+        });
+      }
+      captureOriginals();
+
+      let currentLang = 'en';
+      window.setLanguage = function(lang) {
+        currentLang = lang === 'or' ? 'or' : 'en';
+        document.documentElement.lang = currentLang;
+
+        const btnEn = document.getElementById('langBtnEn');
+        const btnOr = document.getElementById('langBtnOr');
+        if (btnEn && btnOr) {
+          if (currentLang === 'or') {
+            btnOr.className = 'px-2 py-0.5 rounded-md bg-emerald-400 text-slate-950 transition';
+            btnEn.className = 'px-2 py-0.5 rounded-md text-emerald-200 hover:text-white transition';
+          } else {
+            btnEn.className = 'px-2 py-0.5 rounded-md bg-emerald-400 text-slate-950 transition';
+            btnOr.className = 'px-2 py-0.5 rounded-md text-emerald-200 hover:text-white transition';
+          }
+        }
+
+        textNodeOriginals.forEach((origRaw, node) => {
+          const trimmed = origRaw.trim();
+          if (currentLang === 'or') {
+            node.nodeValue = origRaw.replace(trimmed, orTextMap[trimmed] || trimmed);
+          } else {
+            node.nodeValue = origRaw;
+          }
+        });
+
+        attrOriginals.forEach((attrs, el) => {
+          if (attrs.placeholder) {
+            if (currentLang === 'or' && attrs.placeholder.includes('Burla')) {
+              el.setAttribute('placeholder', 'ଯଥା: ବୁର୍ଲା, ରାଉରକେଲା, ଜୟପୁର, କେନ୍ଦ୍ରାପଡ଼ା...');
+            } else {
+              el.setAttribute('placeholder', attrs.placeholder);
+            }
+          }
+          if (attrs.title) {
+            if (currentLang === 'or' && attrs.title.includes('Standalone')) {
+              el.setAttribute('title', 'ପୃଥକ୍ ଆପ୍ ୱିଣ୍ଡୋରେ ଖୋଲନ୍ତୁ');
+            } else {
+              el.setAttribute('title', attrs.title);
+            }
+          }
+        });
+
+        updateClock();
+      };
+
       let activeDamId = 'hirakud';
 
       // 100% WORKING POPUP GATEWAY FUNCTION FOR IMD BHUBANESWAR
@@ -1118,7 +1331,8 @@
       document.getElementById('currentYearDisplay').textContent = new Date().getFullYear();
       function updateClock() {
         const now = new Date();
-        const timeStr = now.toLocaleDateString('en-IN', { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' }) + ' ' + now.toLocaleTimeString('en-IN');
+        const locale = currentLang === 'or' ? 'or-IN' : 'en-IN';
+        const timeStr = now.toLocaleDateString(locale, { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' }) + ' ' + now.toLocaleTimeString(locale);
         const clockEl = document.getElementById('bannerClock');
         if (clockEl) clockEl.textContent = timeStr;
       }
