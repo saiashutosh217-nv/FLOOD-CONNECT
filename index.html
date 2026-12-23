@@ -65,7 +65,7 @@
     <div class="max-w-7xl mx-auto w-full flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5">
         <span class="pulse-online bg-emerald-400"></span>
-        <span id="bannerStatusText">Odisha IMD BBSR Nowcast & District Warning Feeds Active · Real-Time SCADA Telemetry Online.</span>
+        <span id="bannerStatusText">Odisha flood information dashboard · Reservoir and local-area explorer.</span>
       </div>
       <div class="flex items-center gap-3">
         <div class="inline-flex rounded-lg bg-emerald-900/70 border border-emerald-500/40 p-0.5 text-[11px] font-bold">
@@ -94,7 +94,6 @@
         </div>
 
         <nav class="hidden lg:flex items-center gap-1">
-          <a href="#imd-nowcast-warnings" class="px-3 py-2 rounded-lg text-xs font-semibold text-amber-400 bg-amber-500/10 border border-amber-500/30 hover:bg-amber-500/20 transition"><i class="fa-solid fa-tower-broadcast mr-1.5 text-amber-400 animate-pulse"></i>IMD Nowcast & Warnings</a>
           <a href="#gis-map" class="px-3 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-slate-800/60 transition"><i class="fa-solid fa-map-location-dot mr-1.5 text-sky-400"></i>GIS Risk Map</a>
           <a href="#dashboard" class="px-3 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-slate-800/60 transition"><i class="fa-solid fa-chart-line mr-1.5 text-sky-400"></i>Telemetry & Gates</a>
           <a href="#imd-msp" class="px-3 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-slate-800/60 transition"><i class="fa-solid fa-cloud-sun-rain mr-1.5 text-teal-400"></i>IMD Forecast</a>
@@ -134,8 +133,8 @@
               <span class="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Indexed Villages</span>
             </div>
             <div class="glass-card p-3.5 rounded-xl text-center">
-              <span class="block text-2xl font-extrabold text-amber-400">IMD BBSR</span>
-              <span class="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Nowcast & Warn</span>
+              <span class="block text-2xl font-extrabold text-amber-400">30</span>
+              <span class="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Odisha Districts</span>
             </div>
             <div class="glass-card p-3.5 rounded-xl text-center">
               <span class="block text-2xl font-extrabold text-purple-400">AI Grid</span>
@@ -189,190 +188,6 @@
         </div>
 
       </div>
-    </div>
-  </section>
-
-  <!-- LIVE WORKING IMD BHUBANESWAR NOWCAST & DISTRICT WARNINGS SECTION -->
-  <section id="imd-nowcast-warnings" class="py-12 bg-slate-950 border-t border-slate-800">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
-        <div>
-          <div class="inline-flex items-center gap-1.5 text-xs font-bold text-amber-400 uppercase tracking-wider mb-1">
-            <i class="fa-solid fa-satellite-dish"></i> Official IMD Meteorological Centre Bhubaneswar Gateway
-          </div>
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Live District Nowcast & Weather Warnings</h2>
-          <p class="text-xs sm:text-sm text-slate-400 mt-1">Direct integration with Meteorological Centre Bhubaneswar (MC ID: 10) for severe weather warnings, lightning alerts, and flash flood updates.</p>
-        </div>
-
-        <!-- Direct Launch Buttons (Solves iframe CSP/X-Frame-Options blocking) -->
-        <div class="flex flex-wrap items-center gap-2">
-          <button onclick="openGatewayPopup('https://mausam.imd.gov.in/imd_latest/contents/districtwise-warning_mc.php?id=10')" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-amber-600 hover:bg-amber-500 text-white transition flex items-center gap-2 shadow-lg shadow-amber-600/30">
-            <i class="fa-solid fa-triangle-exclamation"></i> Launch IMD Warnings Window
-          </button>
-          <button onclick="openGatewayPopup('https://mausam.imd.gov.in/imd_latest/contents/districtwise-warning_mc.php?id=10')" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-sky-600 hover:bg-sky-500 text-white transition flex items-center gap-2 shadow-lg shadow-sky-600/30">
-            <i class="fa-solid fa-bolt-lightning"></i> Launch IMD Nowcast Window
-          </button>
-        </div>
-      </div>
-
-      <!-- Quick Action Gateway Cards -->
-      <div class="grid md:grid-cols-2 gap-6 mb-8">
-        
-        <!-- Nowcast Portal Card -->
-        <div class="glass-card p-6 rounded-2xl border border-sky-500/30 space-y-4 hover:border-sky-500/60 transition group">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-3">
-              <div class="w-12 h-12 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center text-xl font-bold border border-sky-500/30">
-                <i class="fa-solid fa-cloud-bolt"></i>
-              </div>
-              <div>
-                <h3 class="text-base font-bold text-white group-hover:text-sky-400 transition">IMD Bhubaneswar Nowcast</h3>
-                <p class="text-xs text-slate-400">Short-range hourly severe weather updates (3-hour valid window)</p>
-              </div>
-            </div>
-            <span class="px-2.5 py-1 rounded text-[10px] font-bold bg-sky-500/20 text-sky-400 border border-sky-500/30">MC ID: 10</span>
-          </div>
-          
-          <p class="text-xs text-slate-300 leading-relaxed">
-            Real-time Doppler weather radar updates, thunderstorm intensity, localized intense rainfall, gusty winds, and lightning alerts across all 30 Odisha districts.
-          </p>
-
-          <div class="pt-2 flex items-center gap-2">
-            <a href="https://mausam.imd.gov.in/imd_latest/contents/districtwise-warning_mc.php?id=10" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs flex items-center justify-center gap-2 transition shadow-lg shadow-sky-600/20">
-              <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Live Nowcast Portal
-            </a>
-            <button onclick="openGatewayPopup('https://mausam.imd.gov.in/imd_latest/contents/districtwise-warning_mc.php?id=10')" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-xs border border-slate-700 transition" title="Open in Standalone App Window">
-              <i class="fa-solid fa-window-restore"></i>
-            </button>
-          </div>
-        </div>
-
-        <!-- District Warnings Portal Card -->
-        <div class="glass-card p-6 rounded-2xl border border-amber-500/30 space-y-4 hover:border-amber-500/60 transition group">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-3">
-              <div class="w-12 h-12 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-xl font-bold border border-amber-500/30">
-                <i class="fa-solid fa-triangle-exclamation"></i>
-              </div>
-              <div>
-                <h3 class="text-base font-bold text-white group-hover:text-amber-400 transition">IMD District-Wise Warnings</h3>
-                <p class="text-xs text-slate-400">Official 5-Day color-coded meteorological warnings</p>
-              </div>
-            </div>
-            <span class="px-2.5 py-1 rounded text-[10px] font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30">STATE GRID</span>
-          </div>
-          
-          <p class="text-xs text-slate-300 leading-relaxed">
-            Standard Red (Take Action), Orange (Be Prepared), Yellow (Be Updated), and Green (No Warning) advisories for low-pressure depressions, cyclones, and heavy rain spells.
-          </p>
-
-          <div class="pt-2 flex items-center gap-2">
-            <a href="https://mausam.imd.gov.in/imd_latest/contents/districtwise-warning_mc.php?id=10" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs flex items-center justify-center gap-2 transition shadow-lg shadow-amber-600/20">
-              <i class="fa-solid fa-arrow-up-right-from-square"></i> Open District Warnings Portal
-            </a>
-            <button onclick="openGatewayPopup('https://mausam.imd.gov.in/imd_latest/contents/districtwise-warning_mc.php?id=10')" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold text-xs border border-slate-700 transition" title="Open in Standalone App Window">
-              <i class="fa-solid fa-window-restore"></i>
-            </button>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Live Dashboard Feed Simulator & Security Notice -->
-      <div class="glass-card rounded-2xl border border-slate-800 overflow-hidden shadow-2xl">
-        <div class="bg-slate-900/95 px-6 py-4 border-b border-slate-800 flex flex-wrap items-center justify-between gap-4">
-          <div class="flex items-center gap-3">
-            <span class="w-3 h-3 rounded-full bg-emerald-400 animate-ping"></span>
-            <div>
-              <h4 class="text-sm font-bold text-white">Live Odisha District Warning Matrix (Active Telemetry Cache)</h4>
-              <p class="text-[11px] text-slate-400">Synchronized with Meteorological Centre Bhubaneswar feed</p>
-            </div>
-          </div>
-          <div class="flex items-center gap-2 text-xs">
-            <span class="px-2.5 py-1 rounded bg-slate-800 text-slate-300 font-mono text-[10px] border border-slate-700">Source: mausam.imd.gov.in/id=10</span>
-          </div>
-        </div>
-
-        <div class="p-6 space-y-4">
-          <!-- Gateway Security Note -->
-          <div class="p-3.5 bg-slate-950/80 rounded-xl border border-amber-500/20 flex items-start gap-3 text-xs text-slate-300">
-            <i class="fa-solid fa-shield-halved text-amber-400 text-base mt-0.5 flex-none"></i>
-            <div>
-              <span class="font-bold text-amber-300">Government Portal Security Protection (CORS / Frame Embed Safeguard):</span>
-              <p class="text-slate-400 mt-0.5">
-                The official IMD server strictly transmits <code>X-Frame-Options: SAMEORIGIN</code> to prevent clickjacking. Our integrated gateway uses dedicated standalone popup routines to guarantee 100% uninterrupted access across all web and mobile browsers.
-              </p>
-            </div>
-          </div>
-
-          <!-- Live District Weather Status Summary Grid -->
-          <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-3 pt-2">
-            <div class="p-3 bg-slate-950 rounded-xl border border-slate-800">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-white">Coastal Odisha</span>
-                <span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-amber-500/20 text-amber-400">YELLOW</span>
-              </div>
-              <span class="text-[11px] text-slate-400 mt-1 block">Baleshwar,
-Bhadrak,
-Kendrapara,
-Jagatsinghpur,
-Puri,
-Khordha,
-Cuttack,
-Jajpur,
-Ganjam</span>
-              <span class="text-[10px] text-teal-400 mt-1 font-semibold block">Light to Moderate Showers</span>
-            </div>
-
-            <div class="p-3 bg-slate-950 rounded-xl border border-slate-800">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-white">Western Odisha</span>
-                <span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-emerald-500/20 text-emerald-400">GREEN</span>
-              </div>
-              <span class="text-[11px] text-slate-400 mt-1 block">Boudh
-Deogarh,
-Jharsuguda,
-Kalahandi,
-Nuapada,
-Sambalpur,
-Sonepur,
-Sundargarh,
-, Bargarh, Balangir</span>
-              <span class="text-[10px] text-slate-400 mt-1 font-semibold block">No Severe Weather Warning</span>
-            </div>
-
-            <div class="p-3 bg-slate-950 rounded-xl border border-slate-800">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-white">Southern Odisha</span>
-                <span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-amber-500/20 text-amber-400">YELLOW</span>
-              </div>
-              <span class="text-[11px] text-slate-400 mt-1 block">• Gajapati,
-Kandhamal,
-Koraput,
-Malkangiri,
-Nabarangpur,
-Rayagada
-</span>
-              <span class="text-[10px] text-amber-400 mt-1 font-semibold block">Thunderstorm with Lightning</span>
-            </div>
-
-            <div class="p-3 bg-slate-950 rounded-xl border border-slate-800">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-bold text-white">Northern Odisha</span>
-                <span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-emerald-500/20 text-emerald-400">GREEN</span>
-              </div>
-              <span class="text-[11px] text-slate-400 mt-1 block">Mayurbhanj,
-Kendujhar,,
-Angul,
-Dhenkanal,
-Nayagarh </span>
-              <span class="text-[10px] text-slate-400 mt-1 font-semibold block">Partly Cloudy / Light Rain</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
     </div>
   </section>
 
@@ -600,15 +415,16 @@ Nayagarh </span>
           <i class="fa-solid fa-location-crosshairs"></i> Spatial Search Engine
         </div>
         <h2 class="text-2xl font-bold text-white">Odisha Local Area & Village Flood Risk Checker</h2>
-        <p class="text-xs text-slate-400 mt-1">Search indexed villages, blocks, and urban zones across all 10 Odisha dam river basins to check safety status.</p>
+        <p class="text-xs text-slate-400 mt-1">Search by a real town or village name. View its district and associated river-basin reference.</p>
+        <p class="text-[11px] text-amber-300 mt-2">Prototype notice: listed places and basin links are for demonstration. This checker does not provide verified live flood-risk status or evacuation instructions.</p>
       </div>
 
       <div class="grid lg:grid-cols-12 gap-8 items-start">
         <div class="lg:col-span-5 glass-card p-6 rounded-2xl border border-slate-800 space-y-4">
           <div>
-            <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">Type Village or Town Name</label>
+            <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">Search Town or Village Name</label>
             <div class="relative">
-              <input type="text" id="areaSearchInput" list="areaDatalist" placeholder="e.g. Burla, Rourkela, Jeypore, Kendrapara..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-sky-500 placeholder-slate-500">
+              <input type="text" id="areaSearchInput" list="areaDatalist" placeholder="e.g. Burla, Rourkela, Jeypore, Bhawanipatna..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-sky-500 placeholder-slate-500">
               <datalist id="areaDatalist"></datalist>
             </div>
           </div>
@@ -629,7 +445,7 @@ Nayagarh </span>
 
         <div class="lg:col-span-7 glass-card p-6 rounded-2xl border border-slate-800">
           <div class="flex justify-between items-center mb-4">
-            <h3 class="text-sm font-bold text-white"><i class="fa-solid fa-list-check text-sky-400 mr-2"></i>Nearby Indexed Areas (<span id="activeAreaCount">120+</span>)</h3>
+            <h3 class="text-sm font-bold text-white"><i class="fa-solid fa-list-check text-sky-400 mr-2"></i>Indexed Towns & Villages (<span id="activeAreaCount">10</span>)</h3>
             <span class="text-[11px] text-slate-400">Dam: <strong id="activeAreaDamLabel" class="text-sky-400">Hirakud Dam</strong></span>
           </div>
 
@@ -859,7 +675,7 @@ Nayagarh </span>
           tds: '180 ppm',
           history: [2600, 2900, 3300, 3600, 3800, 4000, 4100],
           gates: [320, 280, 0, 310, 0, 150, 0, 0, 290, 0, 0, 0],
-          areas: Array.from({length: 120}, (_, i) => `Hirakud Sub-Zone ${i+1} (Burla / Sambalpur / Bargarh)`)
+          areas: [{ name: 'Hirakud', district: 'Sambalpur', type: 'Town' }, { name: 'Burla', district: 'Sambalpur', type: 'Town' }, { name: 'Sambalpur', district: 'Sambalpur', type: 'City' }, { name: 'Bargarh', district: 'Bargarh', type: 'Town' }, { name: 'Attabira', district: 'Bargarh', type: 'Town' }, { name: 'Dhama', district: 'Sambalpur', type: 'Village' }, { name: 'Chipilima', district: 'Sambalpur', type: 'Village' }, { name: 'Maneswar', district: 'Sambalpur', type: 'Village' }, { name: 'Rengali', district: 'Sambalpur', type: 'Village' }, { name: 'Bheden', district: 'Bargarh', type: 'Block' }]
         },
         {
           id: 'rengali',
@@ -887,7 +703,7 @@ Nayagarh </span>
           tds: '165 ppm',
           history: [1900, 2100, 2250, 2300, 2400, 2420, 2450],
           gates: [250, 250, 0, 200, 200, 0],
-          areas: Array.from({length: 110}, (_, i) => `Brahmani Valley Sector ${i+1} (Talcher / Dhenkanal)`)
+          areas: [{ name: 'Rengali', district: 'Angul', type: 'Town' }, { name: 'Talcher', district: 'Angul', type: 'Town' }, { name: 'Angul', district: 'Angul', type: 'Town' }, { name: 'Kaniha', district: 'Angul', type: 'Block' }, { name: 'Pallahara', district: 'Angul', type: 'Town' }, { name: 'Banarpal', district: 'Angul', type: 'Block' }, { name: 'Bantala', district: 'Angul', type: 'Village' }, { name: 'Samal', district: 'Angul', type: 'Village' }, { name: 'Nalco Nagar', district: 'Angul', type: 'Town' }, { name: 'Kamakhyanagar', district: 'Dhenkanal', type: 'Town' }]
         },
         {
           id: 'indravati',
@@ -915,7 +731,7 @@ Nayagarh </span>
           tds: '130 ppm',
           history: [1400, 1500, 1600, 1700, 1750, 1780, 1800],
           gates: [300, 300, 0, 0],
-          areas: Array.from({length: 100}, (_, i) => `Indravati Basin Village ${i+1} (Mukhiguda / Jaipatna)`)
+          areas: [{ name: 'Mukhiguda', district: 'Kalahandi', type: 'Town' }, { name: 'Jaipatna', district: 'Kalahandi', type: 'Town' }, { name: 'Bhawanipatna', district: 'Kalahandi', type: 'Town' }, { name: 'Junagarh', district: 'Kalahandi', type: 'Town' }, { name: 'Kesinga', district: 'Kalahandi', type: 'Town' }, { name: 'Dharamgarh', district: 'Kalahandi', type: 'Town' }, { name: 'Thuamul Rampur', district: 'Kalahandi', type: 'Block' }, { name: 'Koksara', district: 'Kalahandi', type: 'Block' }, { name: 'Nabarangpur', district: 'Nabarangpur', type: 'Town' }, { name: 'Umerkote', district: 'Nabarangpur', type: 'Town' }]
         },
         {
           id: 'upperkolab',
@@ -943,7 +759,7 @@ Nayagarh </span>
           tds: '120 ppm',
           history: [1100, 1150, 1220, 1280, 1310, 1330, 1350],
           gates: [200, 200, 0],
-          areas: Array.from({length: 95}, (_, i) => `Kolab Basin Sector ${i+1} (Jeypore / Koraput)`)
+          areas: [{ name: 'Jeypore', district: 'Koraput', type: 'Town' }, { name: 'Koraput', district: 'Koraput', type: 'Town' }, { name: 'Sunabeda', district: 'Koraput', type: 'Town' }, { name: 'Damanjodi', district: 'Koraput', type: 'Town' }, { name: 'Kotpad', district: 'Koraput', type: 'Town' }, { name: 'Borigumma', district: 'Koraput', type: 'Town' }, { name: 'Kundra', district: 'Koraput', type: 'Block' }, { name: 'Lamtaput', district: 'Koraput', type: 'Block' }, { name: 'Semiliguda', district: 'Koraput', type: 'Town' }, { name: 'Nandapur', district: 'Koraput', type: 'Block' }]
         },
         {
           id: 'jalaput',
@@ -971,7 +787,7 @@ Nayagarh </span>
           tds: '135 ppm',
           history: [900, 950, 1000, 1050, 1080, 1090, 1100],
           gates: [180, 180, 0],
-          areas: Array.from({length: 90}, (_, i) => `Machkund Valley Village ${i+1} (Lamtaput / Duduma)`)
+          areas: [{ name: 'Jalaput', district: 'Koraput', type: 'Village' }, { name: 'Machhkund', district: 'Koraput', type: 'Town' }, { name: 'Lamtaput', district: 'Koraput', type: 'Block' }, { name: 'Onukudelli', district: 'Koraput', type: 'Village' }, { name: 'Padua', district: 'Koraput', type: 'Village' }, { name: 'Nandapur', district: 'Koraput', type: 'Block' }, { name: 'Pottangi', district: 'Koraput', type: 'Block' }, { name: 'Semiliguda', district: 'Koraput', type: 'Town' }, { name: 'Kunduli', district: 'Koraput', type: 'Village' }, { name: 'Duduma', district: 'Koraput', type: 'Village' }]
         },
         {
           id: 'salandi',
@@ -999,7 +815,7 @@ Nayagarh </span>
           tds: '150 ppm',
           history: [750, 800, 850, 900, 920, 940, 950],
           gates: [150, 150, 0],
-          areas: Array.from({length: 90}, (_, i) => `Salandi Command Area ${i+1} (Bhadrak / Anandapur)`)
+          areas: [{ name: 'Hadagarh', district: 'Keonjhar', type: 'Village' }, { name: 'Anandapur', district: 'Keonjhar', type: 'Town' }, { name: 'Bhadrak', district: 'Bhadrak', type: 'Town' }, { name: 'Agarpada', district: 'Bhadrak', type: 'Town' }, { name: 'Bonth', district: 'Bhadrak', type: 'Block' }, { name: 'Dhamnagar', district: 'Bhadrak', type: 'Town' }, { name: 'Bhandaripokhari', district: 'Bhadrak', type: 'Block' }, { name: 'Hatadihi', district: 'Keonjhar', type: 'Block' }, { name: 'Ghasipura', district: 'Keonjhar', type: 'Block' }, { name: 'Soso', district: 'Keonjhar', type: 'Village' }]
         },
         {
           id: 'kanupur',
@@ -1027,7 +843,7 @@ Nayagarh </span>
           tds: '145 ppm',
           history: [650, 700, 750, 780, 800, 810, 820],
           gates: [120, 120, 0],
-          areas: Array.from({length: 85}, (_, i) => `Vaitarani Basin Sector ${i+1} (Champua / Keonjhar)`)
+          areas: [{ name: 'Champua', district: 'Keonjhar', type: 'Town' }, { name: 'Barbil', district: 'Keonjhar', type: 'Town' }, { name: 'Joda', district: 'Keonjhar', type: 'Town' }, { name: 'Jhumpura', district: 'Keonjhar', type: 'Block' }, { name: 'Keonjhar', district: 'Keonjhar', type: 'Town' }, { name: 'Rimuli', district: 'Keonjhar', type: 'Village' }, { name: 'Ghasipura', district: 'Keonjhar', type: 'Block' }, { name: 'Anandapur', district: 'Keonjhar', type: 'Town' }, { name: 'Bamebari', district: 'Keonjhar', type: 'Village' }, { name: 'Turumunga', district: 'Keonjhar', type: 'Village' }]
         },
         {
           id: 'pipalpadar',
@@ -1055,7 +871,7 @@ Nayagarh </span>
           tds: '175 ppm',
           history: [520, 560, 600, 640, 660, 670, 680],
           gates: [100, 100, 0],
-          areas: Array.from({length: 80}, (_, i) => `Suktel Valley Village ${i+1} (Balangir Rural)`)
+          areas: [{ name: 'Balangir', district: 'Balangir', type: 'Town' }, { name: 'Loisingha', district: 'Balangir', type: 'Town' }, { name: 'Deogaon', district: 'Balangir', type: 'Block' }, { name: 'Saintala', district: 'Balangir', type: 'Block' }, { name: 'Patnagarh', district: 'Balangir', type: 'Town' }, { name: 'Titilagarh', district: 'Balangir', type: 'Town' }, { name: 'Tusura', district: 'Balangir', type: 'Town' }, { name: 'Agalpur', district: 'Balangir', type: 'Block' }, { name: 'Bolangir Rural', district: 'Balangir', type: 'Area' }, { name: 'Turekela', district: 'Balangir', type: 'Block' }]
         },
         {
           id: 'mandira',
@@ -1083,7 +899,7 @@ Nayagarh </span>
           tds: '160 ppm',
           history: [700, 750, 800, 840, 860, 880, 890],
           gates: [140, 140, 0],
-          areas: Array.from({length: 85}, (_, i) => `Sankh Basin Sector ${i+1} (Rourkela / Sundargarh)`)
+          areas: [{ name: 'Rourkela', district: 'Sundargarh', type: 'City' }, { name: 'Birmitrapur', district: 'Sundargarh', type: 'Town' }, { name: 'Kuarmunda', district: 'Sundargarh', type: 'Block' }, { name: 'Lathikata', district: 'Sundargarh', type: 'Block' }, { name: 'Rajgangpur', district: 'Sundargarh', type: 'Town' }, { name: 'Bisra', district: 'Sundargarh', type: 'Block' }, { name: 'Kansbahal', district: 'Sundargarh', type: 'Town' }, { name: 'Bondamunda', district: 'Sundargarh', type: 'Locality' }, { name: 'Brahmani Tarang', district: 'Sundargarh', type: 'Area' }, { name: 'Panposh', district: 'Sundargarh', type: 'Locality' }]
         },
         {
           id: 'derjang',
@@ -1111,7 +927,7 @@ Nayagarh </span>
           tds: '155 ppm',
           history: [350, 380, 410, 430, 440, 445, 450],
           gates: [80, 80, 0],
-          areas: Array.from({length: 75}, (_, i) => `Derjang Command Sector ${i+1} (Angul / Kaniha)`)
+          areas: [{ name: 'Angul', district: 'Angul', type: 'Town' }, { name: 'Banarpal', district: 'Angul', type: 'Block' }, { name: 'Kaniha', district: 'Angul', type: 'Block' }, { name: 'Talcher', district: 'Angul', type: 'Town' }, { name: 'Chhendipada', district: 'Angul', type: 'Block' }, { name: 'Athmallik', district: 'Angul', type: 'Town' }, { name: 'Pallahara', district: 'Angul', type: 'Town' }, { name: 'Jarapada', district: 'Angul', type: 'Village' }, { name: 'Bantala', district: 'Angul', type: 'Village' }, { name: 'Kandasar', district: 'Angul', type: 'Village' }]
         }
       ];
 
@@ -1140,9 +956,8 @@ Nayagarh </span>
 
       // ODIA TRANSLATIONS (EN <-> OR)
       const orTextMap = {
-        'Odisha IMD BBSR Nowcast & District Warning Feeds Active · Real-Time SCADA Telemetry Online.': 'ଓଡ଼ିଶା IMD BBSR ନାଓକାଷ୍ଟ ଏବଂ ଜିଲ୍ଲା ସତର୍କତା ଫିଡ୍ ସକ୍ରିୟ · ରିଅଲ୍-ଟାଇମ୍ SCADA ଟେଲିମେଟ୍ରି ଅନଲାଇନ୍ ।',
+        'Odisha flood information dashboard · Reservoir and local-area explorer.': 'ଓଡ଼ିଶା ବନ୍ୟା ସୂଚନା ଡ୍ୟାସବୋର୍ଡ · ଜଳଭଣ୍ଡାର ଏବଂ ସ୍ଥାନୀୟ ଅଞ୍ଚଳ ଅନୁସନ୍ଧାନକାରୀ ।',
         'Odisha Hydrological Telemetry & Weather MSP Grid': 'ଓଡ଼ିଶା ଜଳବିଜ୍ଞାନ ଟେଲିମେଟ୍ରି ଏବଂ ପାଣିପାଗ MSP ଗ୍ରୀଡ୍',
-        'IMD Nowcast & Warnings': 'IMD ନାଓକାଷ୍ଟ ଏବଂ ସତର୍କତା',
         'GIS Risk Map': 'GIS ବିପଦ ମାନଚିତ୍ର',
         'Telemetry & Gates': 'ଟେଲିମେଟ୍ରି ଏବଂ ଗେଟ୍',
         'IMD Forecast': 'IMD ପୂର୍ବାନୁମାନ',
@@ -1155,7 +970,6 @@ Nayagarh </span>
         'Real-time telemetry across 10 major Odisha reservoirs linked with live IMD regional weather feeds, automated 7-day hydrographs, high-resolution GIS maps, and an AI predictive disaster engine.': 'ଲାଇଭ୍ IMD ଆଞ୍ଚଳିକ ପାଣିପାଗ ଫିଡ୍, ସ୍ୱୟଂଚାଳିତ ୭-ଦିନ ହାଇଡ୍ରୋଗ୍ରାଫ୍, ଉଚ୍ଚ-ରିଜୋଲ୍ୟୁସନ୍ GIS ମାନଚିତ୍ର ଏବଂ AI ବିପର୍ଯ୍ୟୟ ପୂର୍ବାନୁମାନ ଇଞ୍ଜିନ୍ ସହିତ ସଂଯୁକ୍ତ ୧୦ ପ୍ରମୁଖ ଓଡ଼ିଶା ଜଳଭଣ୍ଡାରର ରିଅଲ୍-ଟାଇମ୍ ଟେଲିମେଟ୍ରି ।',
         'Odisha Dams': 'ଓଡ଼ିଶା ବନ୍ଧ',
         'Indexed Villages': 'ସୂଚୀବଦ୍ଧ ଗ୍ରାମ',
-        'Nowcast & Warn': 'ନାଓକାଷ୍ଟ ଏବଂ ସତର୍କ',
         'AI Grid': 'AI ଗ୍ରୀଡ୍',
         'Spillway Predictor': 'ସ୍ପିଲୱେ ପୂର୍ବାନୁମାନକାରୀ',
         'NORMAL': 'ସାଧାରଣ',
@@ -1167,36 +981,10 @@ Nayagarh </span>
         'Outflow': 'ନିଷ୍କାସନ (Outflow)',
         'SCADA Spillway Gates': 'SCADA ସ୍ପିଲୱେ ଗେଟ୍',
         '3 / 12 Open': '୩ / ୧୨ ଖୋଲା',
-        'Official IMD Meteorological Centre Bhubaneswar Gateway': 'ଅଧିକೃತ IMD ପାଣିପାଗ କେନ୍ଦ୍ର ଭୁବନେଶ୍ୱର ଗେଟୱେ',
-        'Live District Nowcast & Weather Warnings': 'ଲାଇଭ୍ ଜିଲ୍ଲା ନାଓକାଷ୍ଟ ଏବଂ ପାଣିପାଗ ସତର୍କତା',
-        'Direct integration with Meteorological Centre Bhubaneswar (MC ID: 10) for severe weather warnings, lightning alerts, and flash flood updates.': 'ପ୍ରବଳ ପାଣିପାଗ ସତର୍କତା, ବଜ୍ରପାତ ସତର୍କବାଣୀ ଏବଂ ଆକସ୍ମିକ ବନ୍ୟା ଅପଡେଟ୍ ପାଇଁ ପାଣିପାଗ କେନ୍ଦ୍ର ଭୁବନେଶ୍ୱର (MC ID: 10) ସହିତ ସିଧାସଳଖ ସଂଯୋଗ ।',
-        'Launch IMD Warnings Window': 'IMD ସତର୍କତା ୱିଣ୍ଡୋ ଖୋଲନ୍ତୁ',
-        'Launch IMD Nowcast Window': 'IMD ନାଓକାଷ୍ଟ ୱିଣ୍ଡୋ ଖୋଲନ୍ତୁ',
-        'IMD Bhubaneswar Nowcast': 'IMD ଭୁବନେଶ୍ୱର ନାଓକାଷ୍ଟ',
-        'Short-range hourly severe weather updates (3-hour valid window)': 'ସ୍ୱଳ୍ପ-ଅବଧି ଘଣ୍ଟାୱାରୀ ପ୍ରବଳ ପାଣିପାଗ ଅପଡେଟ୍ (୩-ଘଣ୍ଟା ବୈଧ)',
-        'Real-time Doppler weather radar updates, thunderstorm intensity, localized intense rainfall, gusty winds, and lightning alerts across all 30 Odisha districts.': 'ଓଡ଼ିଶାର ସମସ୍ତ ୩୦ ଜିଲ୍ଲାରେ ଡପଲର୍ ପାଣିପାଗ ରାଡାର୍ ଅପଡେଟ୍, ଘଡ଼ଘଡ଼ି ତୀବ୍ରତା, ପ୍ରବଳ ବର୍ଷା, ପବନ ଏବଂ ବଜ୍ରପାତ ସତର୍କବାଣୀ ।',
-        'Open Live Nowcast Portal': 'ଲାଇଭ୍ ନାଓକାଷ୍ଟ ପୋର୍ଟାଲ୍ ଖୋଲନ୍ତୁ',
-        'IMD District-Wise Warnings': 'IMD ଜିଲ୍ଲାୱାରୀ ସତର୍କତା',
-        'Official 5-Day color-coded meteorological warnings': 'ଅଧିକೃತ ୫-ଦିନ ରଙ୍ଗ-କୋଡେଡ୍ ପାଣିପାଗ ସତର୍କତା',
-        'Standard Red (Take Action), Orange (Be Prepared), Yellow (Be Updated), and Green (No Warning) advisories for low-pressure depressions, cyclones, and heavy rain spells.': 'ଲଘୁଚାପ, ବାତ୍ୟା ଏବଂ ପ୍ରବଳ ବର୍ଷା ପାଇଁ ଲାଲ୍, କମଳା, ହଳଦିଆ ଏବଂ ସବୁଜ ପରାମର୍ଶ ।',
-        'Open District Warnings Portal': 'ଜିଲ୍ଲା ସତର୍କତା ପୋର୍ଟାଲ୍ ଖୋଲନ୍ତୁ',
-        'Live Odisha District Warning Matrix (Active Telemetry Cache)': 'ଲାଇଭ୍ ଓଡ଼ିଶା ଜିଲ୍ଲା ସତର୍କତା ମାଟ୍ରିକ୍ସ (ସକ୍ରିୟ ଟେଲିମେଟ୍ରି କ୍ୟାଚ୍)',
-        'Synchronized with Meteorological Centre Bhubaneswar feed': 'ପାଣିପାଗ କେନ୍ଦ୍ର ଭୁବନେଶ୍ୱର ଫିଡ୍ ସହିତ ସମନ୍ୱିତ',
-        'Government Portal Security Protection (CORS / Frame Embed Safeguard):': 'ସରକାରୀ ପୋର୍ଟାଲ୍ ସୁରକ୍ଷା ବ୍ୟବସ୍ଥା (CORS / Frame Embed Safeguard):',
-        'The official IMD server strictly transmits': 'ଅଧିକೃತ IMD ସର୍ଭର କଡ଼ାକଡ଼ି ଭାବରେ ପଠାଏ',
-        'to prevent clickjacking. Our integrated gateway uses dedicated standalone popup routines to guarantee 100% uninterrupted access across all web and mobile browsers.': 'କ୍ଲିକ୍‌ଜ୍ୟାକିଂ ରୋକିବା ପାଇଁ । ଆମର ଗେଟୱେ ସମସ୍ତ ୱେବ୍ ଏବଂ ମୋବାଇଲ୍ ବ୍ରାଉଜରରେ ୧୦୦% ନିରବଚ୍ଛିନ୍ନ ପ୍ରବେଶ ପାଇଁ ପୃଥକ୍ ପପ୍-ଅପ୍ ବ୍ୟବହାର କରେ ।',
-        'Coastal Odisha': 'ଉପକୂଳ ଓଡ଼ିଶା',
         'Puri, Jagatsinghpur, Balasore': 'ପୁରୀ, ଜଗତସିଂହପୁର, ବାଲେଶ୍ୱର',
-        'Light to Moderate Showers': 'ହାଲୁକାରୁ ମଧ୍ୟମ ବର୍ଷା',
-        'Western Odisha': 'ପଶ୍ଚିମ ଓଡ଼ିଶା',
         'Sambalpur, Bargarh, Balangir': 'ସମ୍ବଲପୁର, ବରଗଡ଼, ବଲାଙ୍ଗୀର',
-        'No Severe Weather Warning': 'କୌଣସି ପ୍ରବଳ ପାଣିପାଗ ସତର୍କତା ନାହିଁ',
-        'Southern Odisha': 'ଦକ୍ଷିଣ ଓଡ଼ିଶା',
         'Koraput, Malkangiri, Rayagada': 'କୋରାପୁଟ, ମାଲକାନଗିରି, ରାୟଗଡ଼ା',
-        'Thunderstorm with Lightning': 'ବଜ୍ରପାତ ସହିତ ଘଡ଼ଘଡ଼ି',
-        'Northern Odisha': 'ଉତ୍ତର ଓଡ଼ିଶା',
         'Mayurbhanj, Keonjhar, Sundargarh': 'ମୟୂରଭଞ୍ଜ, କେନ୍ଦୁଝର, ସୁନ୍ଦରଗଡ଼',
-        'Partly Cloudy / Light Rain': 'ଆଂଶିକ ମେଘୁଆ / ହାଲୁକା ବର୍ଷା',
         'Live GIS Reservoir Explorer': 'ଲାଇଭ୍ GIS ଜଳଭଣ୍ଡାର ଅନୁସନ୍ଧାନକାରୀ',
         'Google Maps Interactive Dam Monitoring': 'ଗୁଗଲ୍ ମ୍ୟାପ୍ ଇଣ୍ଟରାକ୍ଟିଭ୍ ବନ୍ଧ ନିରୀକ୍ଷଣ',
         'Select any of the 10 major Odisha dams to instantly fly to its satellite coordinates, or open full directions.': 'ସାଟେଲାଇଟ୍ ସ୍ଥାନାଙ୍କ ଦେଖିବା କିମ୍ବା ସମ୍ପୂର୍ଣ୍ଣ ଦିଗ ଖୋଲିବା ପାଇଁ ୧୦ଟି ପ୍ରମୁଖ ଓଡ଼ିଶା ବନ୍ଧ ମଧ୍ୟରୁ ଯେକୌଣସି ଗୋଟିଏ ବାଛନ୍ତୁ ।',
@@ -1237,11 +1025,11 @@ Nayagarh </span>
         'Click above to compute AI predictive flood risk for the selected reservoir...': 'ବାଛିଥିବା ଜଳଭଣ୍ଡାର ପାଇଁ AI ବନ୍ୟା ବିପଦ ଗଣନା କରିବାକୁ ଉପରେ କ୍ଲିକ୍ କରନ୍ତୁ...',
         'Spatial Search Engine': 'ସ୍ଥାନିକ ସନ୍ଧାନ ଇଞ୍ଜିନ୍',
         'Odisha Local Area & Village Flood Risk Checker': 'ଓଡ଼ିଶା ସ୍ଥାନୀୟ ଅଞ୍ଚଳ ଏବଂ ଗ୍ରାମ ବନ୍ୟା ବିପଦ ଯାଞ୍ଚକାରୀ',
-        'Search indexed villages, blocks, and urban zones across all 10 Odisha dam river basins to check safety status.': 'ସୁରକ୍ଷା ସ୍ଥିତି ଜାଣିବା ପାଇଁ ୧୦ଟି ଓଡ଼ିଶା ବନ୍ଧ ନଦୀ ଅବବାହିକାର ଗ୍ରାମ, ବ୍ଲକ୍ ଏବଂ ସହରାଞ୍ଚଳ ସନ୍ଧାନ କରନ୍ତୁ ।',
-        'Type Village or Town Name': 'ଗ୍ରାମ କିମ୍ବା ସହରର ନାମ ଲେଖନ୍ତୁ',
+        'Search by a real town or village name. View its district and associated river-basin reference.': 'ଏକ ସହର କିମ୍ବା ଗ୍ରାମର ନାମ ଖୋଜନ୍ତୁ । ଏହାର ଜିଲ୍ଲା ଏବଂ ସମ୍ପୃକ୍ତ ନଦୀ ଅବବାହିକା ଦେଖନ୍ତୁ ।',
+        'Search Town or Village Name': 'ଗ୍ରାମ କିମ୍ବା ସହରର ନାମ ଲେଖନ୍ତୁ',
         'Check Risk Status': 'ବିପଦ ସ୍ଥିତି ଯାଞ୍ଚ କରନ୍ତୁ',
         'Clear': 'ସଫା କରନ୍ତୁ',
-        'Nearby Indexed Areas (': 'ନିକଟସ୍ଥ ସୂଚୀବଦ୍ଧ ଅଞ୍ଚଳ (',
+        'Indexed Towns & Villages (': 'ସୂଚୀବଦ୍ଧ ସହର ଏବଂ ଗ୍ରାମ (',
         'Dam:': 'ବନ୍ଧ:',
         'Immediate Crisis Response': 'ତୁରନ୍ତ ସଙ୍କଟ ପ୍ରତିକ୍ରିୟା',
         'Emergency Flood & Disaster Response Helpline Numbers': 'ଜରୁରୀକାଳୀନ ବନ୍ୟା ଏବଂ ବିପର୍ଯ୍ୟୟ ପ୍ରତିକ୍ରିୟା ହେଲ୍ପଲାଇନ୍ ନମ୍ବର',
@@ -1559,21 +1347,19 @@ Nayagarh </span>
         `;
       }
 
-      // Render Nearby Areas
+      // Render named towns and villages for the selected reservoir reference.
       function renderNearbyAreas(dam) {
         const grid = document.getElementById('nearbyVillageGrid');
         const countLabel = document.getElementById('activeAreaCount');
         const damLabel = document.getElementById('activeAreaDamLabel');
         if (!grid) return;
-
         countLabel.textContent = dam.areas.length;
         damLabel.textContent = dam.name;
-
-        grid.innerHTML = dam.areas.slice(0, 30).map(area => `
-          <div class="p-2.5 bg-slate-950 rounded-lg border border-slate-800 text-xs flex justify-between items-center">
-            <span class="text-slate-300 truncate">${area}</span>
-            <span class="px-1.5 py-0.5 rounded text-[9px] font-bold bg-emerald-500/20 text-emerald-400">SAFE</span>
-          </div>
+        grid.innerHTML = dam.areas.map(area => `
+          <button type="button" onclick="document.getElementById('areaSearchInput').value = ${JSON.stringify(area.name)}; document.getElementById('runAreaSearchBtn').click();" class="w-full text-left p-2.5 bg-slate-950 rounded-lg border border-slate-800 hover:border-sky-500/60 transition">
+            <span class="block text-xs font-semibold text-slate-200">${area.name}</span>
+            <span class="block text-[10px] text-slate-400 mt-1">${area.district} district · ${area.type}</span>
+          </button>
         `).join('');
       }
 
@@ -1636,37 +1422,61 @@ Nayagarh </span>
         renderGisDamList();
         updateGoogleMap(dam);
       };
-      // Area Search
+      // Local town/village search. This is a location index, not a live flood-warning feed.
       const allIndexedAreas = [];
       damsData.forEach(dam => {
-        dam.areas.forEach(a => allIndexedAreas.push({ name: a, dam: dam.name }));
+        dam.areas.forEach(area => allIndexedAreas.push({ ...area, dam: dam.name, river: dam.river }));
       });
-
       const datalist = document.getElementById('areaDatalist');
-      datalist.innerHTML = allIndexedAreas.slice(0, 100).map(a => `<option value="${a.name}">`).join('');
+      datalist.innerHTML = allIndexedAreas
+        .map(area => `<option value="${area.name}">${area.district} district</option>`)
+        .join('');
 
-      document.getElementById('runAreaSearchBtn').addEventListener('click', () => {
-        const val = document.getElementById('areaSearchInput').value.trim().toLowerCase();
+      function runAreaSearch() {
+        const input = document.getElementById('areaSearchInput');
+        const val = input.value.trim().toLocaleLowerCase();
         const resDiv = document.getElementById('areaSearchResult');
-        if (!val) return;
-
-        const found = allIndexedAreas.find(a => a.name.toLowerCase().includes(val));
+        if (!val) {
+          resDiv.classList.remove('hidden');
+          resDiv.innerHTML = '<p class="text-xs text-amber-300">Enter a town or village name to search.</p>';
+          return;
+        }
+        const matches = allIndexedAreas.filter(area =>
+          area.name.toLocaleLowerCase() === val ||
+          area.name.toLocaleLowerCase().includes(val) ||
+          area.district.toLocaleLowerCase().includes(val)
+        );
         resDiv.classList.remove('hidden');
-        if (found) {
+        if (matches.length) {
           resDiv.innerHTML = `
-            <div class="flex items-center justify-between">
-              <strong class="text-white text-sm">${found.name}</strong>
-              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">SAFE / MONITORED</span>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <strong class="text-white text-sm">${matches.length} matching location${matches.length === 1 ? '' : 's'}</strong>
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-sky-500/15 text-sky-300 border border-sky-500/30">LOCATION INDEX</span>
             </div>
-            <p class="text-xs text-slate-300 mt-1">Managed under <strong class="text-sky-400">${found.dam}</strong> SCADA basin network.</p>
+            <div class="space-y-2">
+              ${matches.map(found => `
+                <div class="p-3 rounded-lg bg-slate-950 border border-slate-800">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <strong class="text-white text-sm">${found.name}</strong>
+                    <span class="text-[10px] font-semibold text-sky-300">${found.type}</span>
+                  </div>
+                  <p class="text-xs text-slate-300 mt-1">${found.district} district · ${found.river} reference · ${found.dam}</p>
+                  <p class="text-[11px] text-amber-300 mt-2">Flood status: Not verified — live village-level water and government alert data are not connected to this demo checker.</p>
+                </div>
+              `).join('')}
+            </div>
           `;
         } else {
           resDiv.innerHTML = `
-            <div class="text-amber-400 text-xs font-semibold">Area indexed under general Odisha disaster response grid. No immediate flood warning reported.</div>
+            <div class="text-white text-sm font-semibold">No matching town or village found</div>
+            <p class="text-xs text-slate-300 mt-1">Try a different spelling, nearby town, or district name. This index currently contains selected locations, not every settlement in Odisha.</p>
           `;
         }
+      }
+      document.getElementById('runAreaSearchBtn').addEventListener('click', runAreaSearch);
+      document.getElementById('areaSearchInput').addEventListener('keydown', event => {
+        if (event.key === 'Enter') runAreaSearch();
       });
-
       document.getElementById('resetAreaSearchBtn').addEventListener('click', () => {
         document.getElementById('areaSearchInput').value = '';
         document.getElementById('areaSearchResult').classList.add('hidden');
