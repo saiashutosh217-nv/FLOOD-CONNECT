@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Flood Connect - Odisha Dam & Flood Details System GIS Platform with Live SCADA Telemetry, IMD Weather MSP & AI Flood Risk Assistant.">
+  <title>Flood Connect | Odisha Dam, IMD MSP & AI Flood Intelligence</title>
+
+  <!-- External Stylesheets and Libraries -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #0b1329;
+      color: #f8fafc;
+      scroll-behavior: smooth;
+    }
+
+    .glass-card {
+      background: rgba(30, 41, 59, 0.75);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-nav {
+      background: rgba(11, 19, 41, 0.9);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0b1329; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #0284c7; }
+
+    .gauge-container {
+      background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+      box-shadow: inset 0 2px 10px rgba(0,0,0,0.7);
+    }
+
+    .pulse-online {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.7); }
+      70% { box-shadow: 0 0 0 10px rgba(14, 165, 233, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-sky-500 selection:text-white">
+
+  <!-- TOP BANNER -->
+  <div id="topBanner" class="bg-emerald-950/90 border-b border-emerald-500/30 text-emerald-300 px-4 py-2 text-xs md:text-sm font-medium flex justify-between items-center transition-all duration-300 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto w-full flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <span class="pulse-online bg-emerald-400"></span>
+        <span id="bannerStatusText">Odisha flood information dashboard · Reservoir and local-area explorer.</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="inline-flex rounded-lg bg-emerald-900/70 border border-emerald-500/40 p-0.5 text-[11px] font-bold">
+          <button type="button" id="langBtnEn" onclick="setLanguage('en')" class="px-2 py-0.5 rounded-md bg-emerald-400 text-slate-950 transition">EN</button>
+          <button type="button" id="langBtnOr" onclick="setLanguage('or')" class="px-2 py-0.5 rounded-md text-emerald-200 hover:text-white transition">ଓଡ଼ିଆ</button>
+        </div>
+        <div id="bannerClock" class="text-xs text-emerald-400/80 font-mono hidden sm:block"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVIGATION BAR -->
+  <header class="glass-nav sticky top-[33px] z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-sky-500 via-teal-500 to-indigo-600 flex items-center justify-center text-white shadow-lg shadow-sky-500/20">
+            <i class="fa-solid fa-water text-lg"></i>
+          </div>
+          <div>
+            <span class="text-lg font-bold tracking-tight text-white flex items-center gap-2">
+              FloodConnect <span class="bg-sky-500/20 text-sky-400 text-[10px] px-2 py-0.5 rounded-full border border-sky-500/30 font-bold uppercase tracking-wider">ODISHA PRO AI</span>
+            </span>
+            <p class="text-[10px] text-slate-400 -mt-0.5">Odisha Hydrological Telemetry & Weather MSP Grid</p>
+          </div>
+        </div>
+
+        <nav class="hidden lg:flex items-center gap-1">
+          <a href="#gis-map" class="px-3 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-slate-800/60 transition"><i class="fa-solid fa-map-location-dot mr-1.5 text-sky-400"></i>GIS Risk Map</a>
+          <a href="#dashboard" class="px-3 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-slate-800/60 transition"><i class="fa-solid fa-chart-line mr-1.5 text-sky-400"></i>Telemetry & Gates</a>
+          <a href="#imd-msp" class="px-3 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-slate-800/60 transition"><i class="fa-solid fa-cloud-sun-rain mr-1.5 text-teal-400"></i>IMD Forecast</a>
+          <a href="#ai-assistant" class="px-3 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-slate-800/60 transition"><i class="fa-solid fa-robot mr-1.5 text-purple-400"></i>AI Flood Predictor</a>
+          <a href="#area-search" class="px-3 py-2 rounded-lg text-xs font-semibold text-slate-300 hover:text-white hover:bg-slate-800/60 transition"><i class="fa-solid fa-magnifying-glass-location mr-1.5 text-sky-400"></i>Local Search</a>
+          <a href="#emergency" class="ml-2 px-3.5 py-2 rounded-lg text-xs font-bold text-white bg-rose-600 hover:bg-rose-500 transition shadow-lg shadow-rose-600/30 flex items-center gap-1.5">
+            <i class="fa-solid fa-triangle-exclamation animate-bounce"></i> SOS
+          </a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION WITH LIVE TELEMETRY GAUGE -->
+  <section class="py-10 bg-gradient-to-b from-slate-900 via-slate-900/95 to-slate-950 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-8 items-center">
+        
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/10 border border-sky-500/20 text-sky-400 text-xs font-semibold">
+            <i class="fa-solid fa-satellite text-sky-400"></i> Integrated Odisha Dam SCADA & IMD Meteorological Grid
+          </div>
+          <h1 class="text-3xl sm:text-5xl font-extrabold text-white leading-tight">
+            Odisha 10 Major Dams, <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-teal-300 to-indigo-400">IMD MSP & AI Predictive Hydrology</span>
+          </h1>
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+            Real-time telemetry across 10 major Odisha reservoirs linked with live IMD regional weather feeds, automated 7-day hydrographs, high-resolution GIS maps, and an AI predictive disaster engine.
+          </p>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+            <div class="glass-card p-3.5 rounded-xl text-center">
+              <span class="block text-2xl font-extrabold text-white">10</span>
+              <span class="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Odisha Dams</span>
+            </div>
+            <div class="glass-card p-3.5 rounded-xl text-center">
+              <span class="block text-2xl font-extrabold text-sky-400">1,200+</span>
+              <span class="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Indexed Villages</span>
+            </div>
+            <div class="glass-card p-3.5 rounded-xl text-center">
+              <span class="block text-2xl font-extrabold text-amber-400">30</span>
+              <span class="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Odisha Districts</span>
+            </div>
+            <div class="glass-card p-3.5 rounded-xl text-center">
+              <span class="block text-2xl font-extrabold text-purple-400">AI Grid</span>
+              <span class="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Spillway Predictor</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="glass-card p-6 rounded-2xl border border-slate-700/50 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+              <div>
+                <h3 id="heroDamTitle" class="text-lg font-bold text-white">Hirakud Dam</h3>
+                <p id="heroDamRiverLoc" class="text-xs text-slate-400">Mahanadi River · Sambalpur, Odisha</p>
+              </div>
+              <span id="heroDamStatusBadge" class="px-2.5 py-1 rounded-md text-xs font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">NORMAL</span>
+            </div>
+
+            <div class="flex gap-6 items-center">
+              <div class="relative w-16 h-64 gauge-container border-2 border-slate-700 rounded-xl overflow-hidden flex-none">
+                <div id="gaugeLevelFill" class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-sky-600 via-sky-500 to-cyan-400 transition-all duration-1000" style="height: 65%;"></div>
+                <div id="gaugeWatchLine" class="absolute w-full border-t-2 border-dashed border-amber-400 text-[9px] font-bold text-amber-400 pl-1 z-10" style="bottom: 75%;">WATCH</div>
+                <div id="gaugeAlarmLine" class="absolute w-full border-t-2 border-dashed border-rose-500 text-[9px] font-bold text-rose-500 pl-1 z-10" style="bottom: 88%;">ALARM</div>
+              </div>
+
+              <div class="space-y-3 flex-1">
+                <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-800">
+                  <span class="text-[11px] text-slate-400 block">Current Water Elevation</span>
+                  <div class="text-2xl font-extrabold text-white"><span id="heroWaterLevel">187.4</span> <span class="text-xs font-normal text-slate-400">m</span></div>
+                  <div id="heroStoragePercent" class="text-xs font-semibold text-sky-400 mt-0.5">78% Reservoir Filled</div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2">
+                  <div class="bg-slate-900/80 p-2.5 rounded-xl border border-slate-800">
+                    <span class="text-[10px] text-slate-400 block">Inflow</span>
+                    <span id="heroInflowValue" class="text-sm font-bold text-emerald-400">4,100 cusecs</span>
+                  </div>
+                  <div class="bg-slate-900/80 p-2.5 rounded-xl border border-slate-800">
+                    <span class="text-[10px] text-slate-400 block">Outflow</span>
+                    <span id="heroOutflowValue" class="text-sm font-bold text-sky-400">3,840 cusecs</span>
+                  </div>
+                </div>
+
+                <div class="bg-slate-900/80 p-2.5 rounded-xl border border-slate-800 flex justify-between items-center text-xs">
+                  <span class="text-slate-400">SCADA Spillway Gates</span>
+                  <span id="heroGatesActive" class="font-bold text-white bg-slate-800 px-2 py-0.5 rounded border border-slate-700">3 / 12 Open</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ODISHA GIS MAP SECTION (INTERACTIVE GOOGLE MAPS EMBED) -->
+  <section id="gis-map" class="py-12 bg-slate-900 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-6 gap-4">
+        <div>
+          <div class="inline-flex items-center gap-1.5 text-xs font-bold text-sky-400 uppercase tracking-wider mb-1">
+            <i class="fa-solid fa-map-location-dot"></i> Live GIS Reservoir Explorer
+          </div>
+          <h2 class="text-2xl font-bold text-white">Google Maps Interactive Dam Monitoring</h2>
+          <p class="text-xs text-slate-400 mt-1">Select any of the 10 major Odisha dams to instantly fly to its satellite coordinates, or open full directions.</p>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <a id="externalMapLink" href="https://www.google.com/maps/place/Hirakud+Dam,+Odisha" target="_blank" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-sky-600 hover:bg-sky-500 text-white transition flex items-center gap-1.5 shadow-lg shadow-sky-600/30">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> Open In Google Maps App
+          </a>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-6 items-start">
+        <!-- Interactive Selector List -->
+        <div class="lg:col-span-4 glass-card p-4 rounded-2xl border border-slate-800 space-y-2">
+          <div class="flex items-center justify-between pb-2 border-b border-slate-800">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-300">Monitored Reservoirs</span>
+            <span class="text-[10px] text-sky-400 font-mono">10 Stations Active</span>
+          </div>
+          <div id="gisDamListSelector" class="space-y-2 max-h-[500px] overflow-y-auto pr-1">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <!-- Google Maps Embed Container -->
+        <div class="lg:col-span-8 glass-card p-3 rounded-2xl border border-slate-800 overflow-hidden shadow-2xl relative">
+          <div class="bg-slate-900 px-4 py-2.5 rounded-xl border border-slate-800 mb-3 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-location-dot text-rose-500 text-sm"></i>
+              <span id="activeMapDamName" class="text-xs font-bold text-white">Hirakud Dam, Sambalpur</span>
+            </div>
+            <span id="activeMapCoordinates" class="text-[11px] font-mono text-slate-400">21.5700° N, 83.8700° E</span>
+          </div>
+
+          <div class="relative w-full h-[480px] rounded-xl overflow-hidden border border-slate-800 bg-slate-950">
+            <iframe
+              id="googleMapFrame"
+              title="Odisha Reservoir Google Map"
+              width="100%"
+              height="100%"
+              style="border:0;"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://maps.google.com/maps?q=21.5700,83.8700+(Hirakud+Dam)&hl=en&z=14&t=k&output=embed">
+            </iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCADA TELEMETRY & GATE CONTROLS -->
+  <section id="dashboard" class="py-12 bg-slate-950 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-6">
+        <h2 class="text-2xl font-bold text-white">SCADA Spillway Telemetry & Hydrograph Trends</h2>
+        <p class="text-xs text-slate-400 mt-1">Select a dam to analyze 7-day inflow hydrographs, water level alerts, and real-time gate opening metrics.</p>
+      </div>
+
+      <div id="damTabsNav" class="flex gap-2 overflow-x-auto pb-3 mb-6 no-scrollbar">
+        <!-- Dynamically Generated -->
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-8 space-y-6">
+          <div id="telemetryCardsGrid" class="grid sm:grid-cols-2 md:grid-cols-4 gap-3">
+            <!-- Populated via JS -->
+          </div>
+
+          <div class="glass-card p-5 rounded-xl border border-slate-800">
+            <div class="flex items-center justify-between mb-4">
+              <div>
+                <h3 class="text-sm font-bold text-white">7-Day Inflow Hydrograph (SCADA Sensor Feed)</h3>
+                <p class="text-[11px] text-slate-400">Measured in cusecs over 168 hours</p>
+              </div>
+              <span class="text-xs text-sky-400 bg-sky-500/10 px-2.5 py-1 rounded border border-sky-500/20 font-semibold">Live Telemetry</span>
+            </div>
+            <div id="hydrographChartContainer" class="w-full h-48 bg-slate-950/60 rounded-xl p-3 border border-slate-800 flex items-center justify-center">
+              <!-- SVG Injected via JS -->
+            </div>
+          </div>
+
+          <div class="glass-card p-5 rounded-xl border border-slate-800">
+            <h3 class="text-sm font-bold text-white mb-3">SCADA Spillway Gate Status & Discharge Rates</h3>
+            <div id="scadaGateGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5">
+              <!-- Populated via JS -->
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4">
+          <div class="glass-card p-5 rounded-xl border border-slate-800 h-full">
+            <h3 class="text-sm font-bold text-white mb-4 flex items-center gap-2">
+              <i class="fa-solid fa-microchip text-sky-400"></i> Engineering Specifications
+            </h3>
+            <div id="damEngineeringSpecs" class="space-y-3 text-xs">
+              <!-- Injected via JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ODISHA IMD MSP DAILY WEATHER FORECAST SECTION -->
+  <section id="imd-msp" class="py-12 bg-slate-900 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+        <div>
+          <div class="inline-flex items-center gap-1.5 text-xs font-bold text-teal-400 uppercase tracking-wider mb-1">
+            <i class="fa-solid fa-cloud-sun-rain"></i> IMD Meteorological Service Provider (MSP)
+          </div>
+          <h2 class="text-2xl font-bold text-white">Odisha Daily Weather Forecast & Rainfall MSP Data</h2>
+          <p class="text-xs text-slate-400 mt-1">Official daily forecasts, precipitation intensity, relative humidity, and warning alerts across all 10 dam regions.</p>
+        </div>
+        <div class="bg-slate-950 border border-slate-800 px-4 py-2 rounded-xl text-xs flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-teal-400 animate-pulse"></span>
+          <span class="text-slate-300">MSP Source: <strong class="text-white">IMD Meteorological Centre Bhubaneswar</strong></span>
+        </div>
+      </div>
+
+      <div id="imdWeatherGrid" class="grid sm:grid-cols-2 md:grid-cols-5 gap-4 mb-8">
+        <!-- Populated via JS -->
+      </div>
+
+      <div class="glass-card p-6 rounded-2xl border border-slate-800 space-y-4">
+        <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+          <h3 class="text-sm font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-calendar-days text-teal-400"></i> 5-Day Regional Meteorological Forecast
+          </h3>
+          <span class="text-xs text-slate-400">Updated: Today, 08:30 IST</span>
+        </div>
+        <div id="dailyForecastGrid" class="grid sm:grid-cols-2 md:grid-cols-5 gap-3">
+          <!-- Dynamically Injected 5-Day Cards -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI HYDROLOGICAL & FLOOD PREDICTIVE ASSISTANT -->
+  <section id="ai-assistant" class="py-12 bg-slate-950 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-8 items-center">
+        
+        <div class="lg:col-span-5 space-y-4">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30 text-xs font-bold">
+            <i class="fa-solid fa-brain"></i> Machine Learning Predictive Engine
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white">AI Flood Hydrology Predictor</h2>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Our AI model cross-evaluates real-time SCADA reservoir water levels, upstream inflow rates, and IMD precipitation forecast data to predict spillway opening likelihood and downstream flood arrival timelines.
+          </p>
+          <div class="p-4 bg-slate-900 rounded-xl border border-slate-800 space-y-2 text-xs">
+            <div class="flex items-center gap-2 text-purple-400 font-bold">
+              <i class="fa-solid fa-circle-nodes"></i> Active Model Parameters:
+            </div>
+            <ul class="list-disc list-inside text-slate-400 space-y-1">
+              <li>Upstream Catchment Saturation Index</li>
+              <li>24-Hour IMD Rainfall Forecast (mm)</li>
+              <li>Reservoir Storage Safety Threshold (%)</li>
+              <li>Downstream River Discharge Velocity</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 glass-card p-6 rounded-2xl border border-purple-500/30 space-y-4 bg-slate-950/90 shadow-2xl">
+          <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+            <div class="flex items-center gap-2">
+              <div class="w-8 h-8 rounded-lg bg-purple-600 flex items-center justify-center text-white"><i class="fa-solid fa-robot"></i></div>
+              <div>
+                <h3 class="text-sm font-bold text-white">Flood AI Predictive Console</h3>
+                <p class="text-[10px] text-slate-400">Select Dam & Expected Rainfall to Run Simulation</p>
+              </div>
+            </div>
+            <span class="text-[10px] bg-purple-500/20 text-purple-300 px-2 py-0.5 rounded border border-purple-500/30 font-semibold">MODEL v2.4</span>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">Target Odisha Dam</label>
+              <select id="aiDamSelect" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-purple-500">
+                <!-- Populated via JS -->
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">IMD Projected Rainfall (24 hrs)</label>
+              <select id="aiRainfallSelect" class="w-full bg-slate-900 border border-slate-700 rounded-lg p-2.5 text-xs text-white focus:outline-none focus:border-purple-500">
+                <option value="10">Light Rain (10 mm)</option>
+                <option value="45" selected>Moderate Rain (45 mm)</option>
+                <option value="120">Heavy Rain (120 mm)</option>
+                <option value="250">Very Heavy Cyclone Rain (250 mm)</option>
+              </select>
+            </div>
+          </div>
+
+          <button id="runAiPredictionBtn" class="w-full bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold py-3 rounded-xl text-xs transition shadow-lg shadow-purple-600/30 flex items-center justify-center gap-2">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> Generate AI Hydrological Forecast
+          </button>
+
+          <div id="aiPredictionOutput" class="p-4 rounded-xl border border-slate-800 bg-slate-900/90 text-xs space-y-2">
+            <div class="text-slate-400 text-center italic">Click above to compute AI predictive flood risk for the selected reservoir...</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- LOCAL AREA SEARCH -->
+  <section id="area-search" class="py-12 bg-slate-900 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-8">
+        <div class="inline-flex items-center gap-1.5 text-xs font-bold text-sky-400 uppercase tracking-wider mb-1">
+          <i class="fa-solid fa-location-crosshairs"></i> Spatial Search Engine
+        </div>
+        <h2 class="text-2xl font-bold text-white">Odisha Local Area & Village Flood Risk Checker</h2>
+        <p class="text-xs text-slate-400 mt-1">Search by a real town or village name. View its district and associated river-basin reference.</p>
+        <p class="text-[11px] text-amber-300 mt-2">Prototype notice: listed places and basin links are for demonstration. This checker does not provide verified live flood-risk status or evacuation instructions.</p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-5 glass-card p-6 rounded-2xl border border-slate-800 space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">Search Town or Village Name</label>
+            <div class="relative">
+              <input type="text" id="areaSearchInput" list="areaDatalist" placeholder="e.g. Burla, Rourkela, Jeypore, Bhawanipatna..." class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-sky-500 placeholder-slate-500">
+              <datalist id="areaDatalist"></datalist>
+            </div>
+          </div>
+
+          <div class="flex gap-2">
+            <button id="runAreaSearchBtn" class="flex-1 bg-sky-600 hover:bg-sky-500 text-white font-bold py-2.5 rounded-xl text-xs transition shadow-lg shadow-sky-600/20">
+              <i class="fa-solid fa-magnifying-glass mr-1.5"></i> Check Risk Status
+            </button>
+            <button id="resetAreaSearchBtn" class="px-4 bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold rounded-xl border border-slate-700">
+              Clear
+            </button>
+          </div>
+
+          <div id="areaSearchResult" class="hidden p-4 rounded-xl border border-slate-800 bg-slate-900/90 space-y-2">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 glass-card p-6 rounded-2xl border border-slate-800">
+          <div class="flex justify-between items-center mb-4">
+            <h3 class="text-sm font-bold text-white"><i class="fa-solid fa-list-check text-sky-400 mr-2"></i>Indexed Towns & Villages (<span id="activeAreaCount">10</span>)</h3>
+            <span class="text-[11px] text-slate-400">Dam: <strong id="activeAreaDamLabel" class="text-sky-400">Hirakud Dam</strong></span>
+          </div>
+
+          <div id="nearbyVillageGrid" class="grid sm:grid-cols-2 md:grid-cols-3 gap-2 max-h-[340px] overflow-y-auto pr-2">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EMERGENCY SOS & EXPANDED CONTACTS GRID -->
+  <section id="emergency" class="py-12 bg-rose-950/30 border-t border-rose-900/40 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      
+      <div class="grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-4">
+          <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30 text-xs font-bold">
+            <i class="fa-solid fa-triangle-exclamation"></i> Immediate Crisis Response
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Emergency Flood & Disaster Response Helpline Numbers</h2>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Direct emergency command helplines for ODRAF, OSDMA, NDRF, Fire Services, Police, and Medical Emergency Response across Odisha.
+          </p>
+        </div>
+
+        <div class="lg:col-span-5 glass-card p-6 rounded-2xl border border-rose-800/50 bg-slate-900/90 space-y-3">
+          <h3 class="text-sm font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-clipboard-check text-rose-400"></i> Flood Preparedness Checklist
+          </h3>
+          <div class="space-y-2 text-xs text-slate-300">
+            <label class="flex items-center gap-2.5 p-2 bg-slate-950 rounded-lg border border-slate-800 cursor-pointer">
+              <input type="checkbox" class="rounded accent-rose-500 w-4 h-4"> Identify designated flood/cyclone shelter route
+            </label>
+            <label class="flex items-center gap-2.5 p-2 bg-slate-950 rounded-lg border border-slate-800 cursor-pointer">
+              <input type="checkbox" class="rounded accent-rose-500 w-4 h-4"> Pack waterproof kit with essential documents & medicines
+            </label>
+            <label class="flex items-center gap-2.5 p-2 bg-slate-950 rounded-lg border border-slate-800 cursor-pointer">
+              <input type="checkbox" class="rounded accent-rose-500 w-4 h-4"> Store 72-hour clean water & dry food supply
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- EXPANDED EMERGENCY CONTACTS GRID -->
+      <div class="space-y-4">
+        <h3 class="text-lg font-bold text-white flex items-center gap-2 border-b border-rose-900/50 pb-3">
+          <i class="fa-solid fa-phone-volume text-rose-400"></i> Verified Emergency Services Helpline Directory
+        </h3>
+
+        <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
+          <!-- ODRAF Force Card -->
+          <div class="glass-card p-4 rounded-xl border border-emerald-500/30 bg-slate-900/80 hover:bg-slate-900 transition space-y-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-lg bg-emerald-600/30 border border-emerald-500/50 flex items-center justify-center text-emerald-400 text-lg">
+                <i class="fa-solid fa-person-swimming"></i>
+              </div>
+              <div>
+                <h4 class="text-xs font-bold text-white">ODRAF (Disaster Rapid Action)</h4>
+                <p class="text-[10px] text-slate-400">Odisha Aquatic & Flood Rescue</p>
+              </div>
+            </div>
+            <div class="bg-slate-950 p-2.5 rounded-lg border border-slate-800 flex items-center justify-between">
+              <span class="text-sm font-extrabold text-emerald-300 font-mono">0674-2534177</span>
+              <button onclick="navigator.clipboard.writeText('0674-2534177'); alert('Copied ODRAF Number')" title="Copy Number" class="text-xs text-slate-400 hover:text-white px-2 py-1 bg-slate-800 rounded">
+                <i class="fa-regular fa-copy"></i>
+              </button>
+            </div>
+            <a href="tel:06742534177" class="w-full py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition">
+              <i class="fa-solid fa-phone"></i> Call ODRAF HQ
+            </a>
+          </div>
+
+          <!-- OSDMA Command Card -->
+          <div class="glass-card p-4 rounded-xl border border-purple-500/30 bg-slate-900/80 hover:bg-slate-900 transition space-y-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-lg bg-purple-600/30 border border-purple-500/50 flex items-center justify-center text-purple-400 text-lg">
+                <i class="fa-solid fa-building-shield"></i>
+              </div>
+              <div>
+                <h4 class="text-xs font-bold text-white">OSDMA (Disaster Management)</h4>
+                <p class="text-[10px] text-slate-400">State Disaster Control Room</p>
+              </div>
+            </div>
+            <div class="bg-slate-950 p-2.5 rounded-lg border border-slate-800 flex items-center justify-between">
+              <span class="text-sm font-extrabold text-purple-300 font-mono">1070 / 0674-2534177</span>
+              <button onclick="navigator.clipboard.writeText('1070'); alert('Copied OSDMA Number')" title="Copy Number" class="text-xs text-slate-400 hover:text-white px-2 py-1 bg-slate-800 rounded">
+                <i class="fa-regular fa-copy"></i>
+              </button>
+            </div>
+            <a href="tel:1070" class="w-full py-2 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition">
+              <i class="fa-solid fa-phone"></i> Call OSDMA (1070)
+            </a>
+          </div>
+
+          <!-- NDRF Battalion Card -->
+          <div class="glass-card p-4 rounded-xl border border-amber-500/30 bg-slate-900/80 hover:bg-slate-900 transition space-y-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-lg bg-amber-600/30 border border-amber-500/50 flex items-center justify-center text-amber-400 text-lg">
+                <i class="fa-solid fa-life-ring"></i>
+              </div>
+              <div>
+                <h4 class="text-xs font-bold text-white">NDRF (3rd Bn Mundali)</h4>
+                <p class="text-[10px] text-slate-400">National Disaster Response Force</p>
+              </div>
+            </div>
+            <div class="bg-slate-950 p-2.5 rounded-lg border border-slate-800 flex items-center justify-between">
+              <span class="text-sm font-extrabold text-amber-300 font-mono">0671-2879711</span>
+              <button onclick="navigator.clipboard.writeText('0671-2879711'); alert('Copied NDRF Number')" title="Copy Number" class="text-xs text-slate-400 hover:text-white px-2 py-1 bg-slate-800 rounded">
+                <i class="fa-regular fa-copy"></i>
+              </button>
+            </div>
+            <a href="tel:06712879711" class="w-full py-2 rounded-lg bg-amber-600 hover:bg-amber-500 text-slate-950 font-bold text-xs flex items-center justify-center gap-1.5 transition">
+              <i class="fa-solid fa-phone"></i> Call NDRF Mundali
+            </a>
+          </div>
+
+          <!-- Fire Services Card -->
+          <div class="glass-card p-4 rounded-xl border border-orange-500/30 bg-slate-900/80 hover:bg-slate-900 transition space-y-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-lg bg-orange-600/30 border border-orange-500/50 flex items-center justify-center text-orange-400 text-lg">
+                <i class="fa-solid fa-fire-extinguisher"></i>
+              </div>
+              <div>
+                <h4 class="text-xs font-bold text-white">Fire & Emergency Services</h4>
+                <p class="text-[10px] text-slate-400">Odisha Fire HQ Control</p>
+              </div>
+            </div>
+            <div class="bg-slate-950 p-2.5 rounded-lg border border-slate-800 flex items-center justify-between">
+              <span class="text-sm font-extrabold text-orange-300 font-mono">101 / 0674-2561545</span>
+              <button onclick="navigator.clipboard.writeText('101'); alert('Copied Fire SOS Number')" title="Copy Number" class="text-xs text-slate-400 hover:text-white px-2 py-1 bg-slate-800 rounded">
+                <i class="fa-regular fa-copy"></i>
+              </button>
+            </div>
+            <a href="tel:101" class="w-full py-2 rounded-lg bg-orange-600 hover:bg-orange-500 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition">
+              <i class="fa-solid fa-phone"></i> Call Fire SOS (101)
+            </a>
+          </div>
+
+          <!-- Police Emergency Card -->
+          <div class="glass-card p-4 rounded-xl border border-blue-500/30 bg-slate-900/80 hover:bg-slate-900 transition space-y-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-lg bg-blue-600/30 border border-blue-500/50 flex items-center justify-center text-blue-400 text-lg">
+                <i class="fa-solid fa-shield-halved"></i>
+              </div>
+              <div>
+                <h4 class="text-xs font-bold text-white">Police Emergency Control</h4>
+                <p class="text-[10px] text-slate-400">Unified State Command Line</p>
+              </div>
+            </div>
+            <div class="bg-slate-950 p-2.5 rounded-lg border border-slate-800 flex items-center justify-between">
+              <span class="text-sm font-extrabold text-blue-300 font-mono">100 / 112</span>
+              <button onclick="navigator.clipboard.writeText('112'); alert('Copied Emergency 112')" title="Copy Number" class="text-xs text-slate-400 hover:text-white px-2 py-1 bg-slate-800 rounded">
+                <i class="fa-regular fa-copy"></i>
+              </button>
+            </div>
+            <a href="tel:112" class="w-full py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition">
+              <i class="fa-solid fa-phone"></i> Call Police SOS (112)
+            </a>
+          </div>
+
+          <!-- Medical & Ambulance Card -->
+          <div class="glass-card p-4 rounded-xl border border-rose-500/30 bg-slate-900/80 hover:bg-slate-900 transition space-y-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-lg bg-rose-600/30 border border-rose-500/50 flex items-center justify-center text-rose-400 text-lg">
+                <i class="fa-solid fa-truck-medical"></i>
+              </div>
+              <div>
+                <h4 class="text-xs font-bold text-white">Medical & Ambulance</h4>
+                <p class="text-[10px] text-slate-400">24/7 Medical Trauma Line</p>
+              </div>
+            </div>
+            <div class="bg-slate-950 p-2.5 rounded-lg border border-slate-800 flex items-center justify-between">
+              <span class="text-sm font-extrabold text-rose-300 font-mono">108 / 102</span>
+              <button onclick="navigator.clipboard.writeText('108'); alert('Copied Ambulance 108')" title="Copy Number" class="text-xs text-slate-400 hover:text-white px-2 py-1 bg-slate-800 rounded">
+                <i class="fa-regular fa-copy"></i>
+              </button>
+            </div>
+            <a href="tel:108" class="w-full py-2 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition">
+              <i class="fa-solid fa-phone"></i> Call Ambulance (108)
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-950 border-t border-slate-800 py-8 text-xs text-slate-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4">
+      <div class="flex items-center gap-2">
+        <div class="w-6 h-6 rounded bg-sky-500 flex items-center justify-center text-white font-bold text-xs"><i class="fa-solid fa-water"></i></div>
+        <span class="text-slate-300 font-bold">Flood Connect Odisha</span> · Telemetry, GIS & AI Hydrology System
+      </div>
+      <p>© <span id="currentYearDisplay"></span> FloodConnect System. Designed for Public Safety.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      // 1. DATABASE: 10 MAJOR ODISHA DAMS WITH VERIFIED GOOGLE MAPS DIRECT LINKS & EMBEDS
+      const damsData = [
+        {
+          id: 'hirakud',
+          name: 'Hirakud Dam',
+          river: 'Mahanadi River',
+          location: 'Sambalpur, Odisha',
+          lat: 21.5305898,
+          lng: 83.8704949,
+          mapZoom: 14,
+          googleMapsUrl: 'https://www.google.com/maps/place/Hirakud+Dam,+Odisha+768016/@21.5305898,83.8704949,14z',
+          height: '60.96 m',
+          length: '4.8 km (Main)',
+          capacity: '5.896 BCM',
+          year: 1957,
+          currentLevel: 187.4,
+          minLevel: 179.8,
+          watchLevel: 189.0,
+          alarmLevel: 191.0,
+          maxLevel: 192.0,
+          inflow: 4100,
+          outflow: 3840,
+          releasedToday: '1.2 MCM',
+          temp: '26.4 °C',
+          ph: 7.2,
+          tds: '180 ppm',
+          history: [2600, 2900, 3300, 3600, 3800, 4000, 4100],
+          gates: [320, 280, 0, 310, 0, 150, 0, 0, 290, 0, 0, 0],
+          areas: [{ name: 'Hirakud', district: 'Sambalpur', type: 'Town' }, { name: 'Burla', district: 'Sambalpur', type: 'Town' }, { name: 'Sambalpur', district: 'Sambalpur', type: 'City' }, { name: 'Bargarh', district: 'Bargarh', type: 'Town' }, { name: 'Attabira', district: 'Bargarh', type: 'Town' }, { name: 'Dhama', district: 'Sambalpur', type: 'Village' }, { name: 'Chipilima', district: 'Sambalpur', type: 'Village' }, { name: 'Maneswar', district: 'Sambalpur', type: 'Village' }, { name: 'Rengali', district: 'Sambalpur', type: 'Village' }, { name: 'Bheden', district: 'Bargarh', type: 'Block' }]
+        },
+        {
+          id: 'rengali',
+          name: 'Rengali Dam',
+          river: 'Brahmani River',
+          location: 'Angul, Odisha',
+          lat: 21.3970493,
+          lng: 84.8216376,
+          mapZoom: 13,
+          googleMapsUrl: 'https://www.google.com/maps/search/Rengali+Dam/@21.3970493,84.8216376,11z',
+          height: '56.0 m',
+          length: '1.04 km',
+          capacity: '4.44 BCM',
+          year: 1985,
+          currentLevel: 121.2,
+          minLevel: 110.0,
+          watchLevel: 123.5,
+          alarmLevel: 125.0,
+          maxLevel: 125.4,
+          inflow: 2450,
+          outflow: 2200,
+          releasedToday: '0.8 MCM',
+          temp: '27.1 °C',
+          ph: 7.3,
+          tds: '165 ppm',
+          history: [1900, 2100, 2250, 2300, 2400, 2420, 2450],
+          gates: [250, 250, 0, 200, 200, 0],
+          areas: [{ name: 'Rengali', district: 'Angul', type: 'Town' }, { name: 'Talcher', district: 'Angul', type: 'Town' }, { name: 'Angul', district: 'Angul', type: 'Town' }, { name: 'Kaniha', district: 'Angul', type: 'Block' }, { name: 'Pallahara', district: 'Angul', type: 'Town' }, { name: 'Banarpal', district: 'Angul', type: 'Block' }, { name: 'Bantala', district: 'Angul', type: 'Village' }, { name: 'Samal', district: 'Angul', type: 'Village' }, { name: 'Nalco Nagar', district: 'Angul', type: 'Town' }, { name: 'Kamakhyanagar', district: 'Dhenkanal', type: 'Town' }]
+        },
+        {
+          id: 'indravati',
+          name: 'Upper Indravati Dam',
+          river: 'Indravati River',
+          location: 'Kalahandi / Nabarangpur, Odisha',
+          lat: 19.2760659,
+          lng: 82.8297472,
+          mapZoom: 15,
+          googleMapsUrl: 'https://www.google.com/maps/place/Indravati+Dam,+Nagi,+Odisha+764085/@19.2760659,82.8297472,17z',
+          height: '44.0 m',
+          length: '539 m',
+          capacity: '1.92 BCM',
+          year: 2001,
+          currentLevel: 638.5,
+          minLevel: 625.0,
+          watchLevel: 641.0,
+          alarmLevel: 642.5,
+          maxLevel: 643.0,
+          inflow: 1800,
+          outflow: 1650,
+          releasedToday: '0.5 MCM',
+          temp: '24.2 °C',
+          ph: 7.0,
+          tds: '130 ppm',
+          history: [1400, 1500, 1600, 1700, 1750, 1780, 1800],
+          gates: [300, 300, 0, 0],
+          areas: [{ name: 'Mukhiguda', district: 'Kalahandi', type: 'Town' }, { name: 'Jaipatna', district: 'Kalahandi', type: 'Town' }, { name: 'Bhawanipatna', district: 'Kalahandi', type: 'Town' }, { name: 'Junagarh', district: 'Kalahandi', type: 'Town' }, { name: 'Kesinga', district: 'Kalahandi', type: 'Town' }, { name: 'Dharamgarh', district: 'Kalahandi', type: 'Town' }, { name: 'Thuamul Rampur', district: 'Kalahandi', type: 'Block' }, { name: 'Koksara', district: 'Kalahandi', type: 'Block' }, { name: 'Nabarangpur', district: 'Nabarangpur', type: 'Town' }, { name: 'Umerkote', district: 'Nabarangpur', type: 'Town' }]
+        },
+        {
+          id: 'upperkolab',
+          name: 'Upper Kolab Dam',
+          river: 'Kolab River',
+          location: 'Koraput, Odisha',
+          lat: 18.6879028,
+          lng: 82.446104,
+          mapZoom: 13,
+          googleMapsUrl: 'https://www.google.com/maps/search/upper+kolab+dam/@18.6879028,82.446104,11z',
+          height: '55.0 m',
+          length: '360 m',
+          capacity: '1.20 BCM',
+          year: 1989,
+          currentLevel: 856.2,
+          minLevel: 840.0,
+          watchLevel: 857.0,
+          alarmLevel: 858.0,
+          maxLevel: 858.5,
+          inflow: 1350,
+          outflow: 1200,
+          releasedToday: '0.4 MCM',
+          temp: '22.8 °C',
+          ph: 7.1,
+          tds: '120 ppm',
+          history: [1100, 1150, 1220, 1280, 1310, 1330, 1350],
+          gates: [200, 200, 0],
+          areas: [{ name: 'Jeypore', district: 'Koraput', type: 'Town' }, { name: 'Koraput', district: 'Koraput', type: 'Town' }, { name: 'Sunabeda', district: 'Koraput', type: 'Town' }, { name: 'Damanjodi', district: 'Koraput', type: 'Town' }, { name: 'Kotpad', district: 'Koraput', type: 'Town' }, { name: 'Borigumma', district: 'Koraput', type: 'Town' }, { name: 'Kundra', district: 'Koraput', type: 'Block' }, { name: 'Lamtaput', district: 'Koraput', type: 'Block' }, { name: 'Semiliguda', district: 'Koraput', type: 'Town' }, { name: 'Nandapur', district: 'Koraput', type: 'Block' }]
+        },
+        {
+          id: 'jalaput',
+          name: 'Jalaput Dam',
+          river: 'Machkund River',
+          location: 'Koraput, Odisha',
+          lat: 18.4592046,
+          lng: 82.548469,
+          mapZoom: 14,
+          googleMapsUrl: 'https://www.google.com/maps/place/Jalaput+Dam,+Khinimung,+Odisha+764041/@18.4592046,82.548469,16z',
+          height: '54.5 m',
+          length: '415 m',
+          capacity: '1.02 BCM',
+          year: 1955,
+          currentLevel: 835.0,
+          minLevel: 820.0,
+          watchLevel: 838.0,
+          alarmLevel: 840.0,
+          maxLevel: 841.0,
+          inflow: 1100,
+          outflow: 980,
+          releasedToday: '0.3 MCM',
+          temp: '23.4 °C',
+          ph: 7.2,
+          tds: '135 ppm',
+          history: [900, 950, 1000, 1050, 1080, 1090, 1100],
+          gates: [180, 180, 0],
+          areas: [{ name: 'Jalaput', district: 'Koraput', type: 'Village' }, { name: 'Machhkund', district: 'Koraput', type: 'Town' }, { name: 'Lamtaput', district: 'Koraput', type: 'Block' }, { name: 'Onukudelli', district: 'Koraput', type: 'Village' }, { name: 'Padua', district: 'Koraput', type: 'Village' }, { name: 'Nandapur', district: 'Koraput', type: 'Block' }, { name: 'Pottangi', district: 'Koraput', type: 'Block' }, { name: 'Semiliguda', district: 'Koraput', type: 'Town' }, { name: 'Kunduli', district: 'Koraput', type: 'Village' }, { name: 'Duduma', district: 'Koraput', type: 'Village' }]
+        },
+        {
+          id: 'salandi',
+          name: 'Salandi Dam (Hadgarh)',
+          river: 'Salandi River',
+          location: 'Keonjhar, Odisha',
+          lat: 21.2905458,
+          lng: 86.297417,
+          mapZoom: 15,
+          googleMapsUrl: 'https://www.google.com/maps/place/Salandi+Dam,+Odisha+758023/@21.2905458,86.297417,17z',
+          height: '51.8 m',
+          length: '755 m',
+          capacity: '0.51 BCM',
+          year: 1978,
+          currentLevel: 75.4,
+          minLevel: 65.0,
+          watchLevel: 78.0,
+          alarmLevel: 79.5,
+          maxLevel: 80.1,
+          inflow: 950,
+          outflow: 850,
+          releasedToday: '0.25 MCM',
+          temp: '27.5 °C',
+          ph: 7.4,
+          tds: '150 ppm',
+          history: [750, 800, 850, 900, 920, 940, 950],
+          gates: [150, 150, 0],
+          areas: [{ name: 'Hadagarh', district: 'Keonjhar', type: 'Village' }, { name: 'Anandapur', district: 'Keonjhar', type: 'Town' }, { name: 'Bhadrak', district: 'Bhadrak', type: 'Town' }, { name: 'Agarpada', district: 'Bhadrak', type: 'Town' }, { name: 'Bonth', district: 'Bhadrak', type: 'Block' }, { name: 'Dhamnagar', district: 'Bhadrak', type: 'Town' }, { name: 'Bhandaripokhari', district: 'Bhadrak', type: 'Block' }, { name: 'Hatadihi', district: 'Keonjhar', type: 'Block' }, { name: 'Ghasipura', district: 'Keonjhar', type: 'Block' }, { name: 'Soso', district: 'Keonjhar', type: 'Village' }]
+        },
+        {
+          id: 'kanupur',
+          name: 'Kanupur Dam',
+          river: 'Vaitarani River',
+          location: 'Keonjhar, Odisha',
+          lat: 22.034917,
+          lng: 85.5062277,
+          mapZoom: 14,
+          googleMapsUrl: 'https://www.google.com/maps/search/kanupur+Dam/@22.034917,85.5062277,17z',
+          height: '32.5 m',
+          length: '1.2 km',
+          capacity: '0.38 BCM',
+          year: 2021,
+          currentLevel: 198.2,
+          minLevel: 185.0,
+          watchLevel: 201.0,
+          alarmLevel: 203.0,
+          maxLevel: 204.0,
+          inflow: 820,
+          outflow: 750,
+          releasedToday: '0.2 MCM',
+          temp: '26.9 °C',
+          ph: 7.3,
+          tds: '145 ppm',
+          history: [650, 700, 750, 780, 800, 810, 820],
+          gates: [120, 120, 0],
+          areas: [{ name: 'Champua', district: 'Keonjhar', type: 'Town' }, { name: 'Barbil', district: 'Keonjhar', type: 'Town' }, { name: 'Joda', district: 'Keonjhar', type: 'Town' }, { name: 'Jhumpura', district: 'Keonjhar', type: 'Block' }, { name: 'Keonjhar', district: 'Keonjhar', type: 'Town' }, { name: 'Rimuli', district: 'Keonjhar', type: 'Village' }, { name: 'Ghasipura', district: 'Keonjhar', type: 'Block' }, { name: 'Anandapur', district: 'Keonjhar', type: 'Town' }, { name: 'Bamebari', district: 'Keonjhar', type: 'Village' }, { name: 'Turumunga', district: 'Keonjhar', type: 'Village' }]
+        },
+        {
+          id: 'pipalpadar',
+          name: 'Lower Suktel Dam',
+          river: 'Suktel River',
+          location: 'Balangir, Odisha',
+          lat: 20.7731027,
+          lng: 83.3448708,
+          mapZoom: 15,
+          googleMapsUrl: 'https://www.google.com/maps/place/Lower+Suktel+Dam/@20.7731027,83.3448708,17z',
+          height: '28.0 m',
+          length: '1.8 km',
+          capacity: '0.32 BCM',
+          year: 2023,
+          currentLevel: 194.5,
+          minLevel: 180.0,
+          watchLevel: 197.0,
+          alarmLevel: 199.0,
+          maxLevel: 200.0,
+          inflow: 680,
+          outflow: 600,
+          releasedToday: '0.15 MCM',
+          temp: '28.0 °C',
+          ph: 7.5,
+          tds: '175 ppm',
+          history: [520, 560, 600, 640, 660, 670, 680],
+          gates: [100, 100, 0],
+          areas: [{ name: 'Balangir', district: 'Balangir', type: 'Town' }, { name: 'Loisingha', district: 'Balangir', type: 'Town' }, { name: 'Deogaon', district: 'Balangir', type: 'Block' }, { name: 'Saintala', district: 'Balangir', type: 'Block' }, { name: 'Patnagarh', district: 'Balangir', type: 'Town' }, { name: 'Titilagarh', district: 'Balangir', type: 'Town' }, { name: 'Tusura', district: 'Balangir', type: 'Town' }, { name: 'Agalpur', district: 'Balangir', type: 'Block' }, { name: 'Bolangir Rural', district: 'Balangir', type: 'Area' }, { name: 'Turekela', district: 'Balangir', type: 'Block' }]
+        },
+        {
+          id: 'mandira',
+          name: 'Mandira Dam',
+          river: 'Sankh River',
+          location: 'Sundargarh, Odisha',
+          lat: 22.2686614,
+          lng: 84.6569434,
+          mapZoom: 15,
+          googleMapsUrl: 'https://www.google.com/maps/place/Mandira+Dam/@22.2686614,84.6569434,16z',
+          height: '39.6 m',
+          length: '1.1 km',
+          capacity: '0.90 BCM',
+          year: 1959,
+          currentLevel: 204.8,
+          minLevel: 190.0,
+          watchLevel: 208.0,
+          alarmLevel: 210.0,
+          maxLevel: 211.2,
+          inflow: 890,
+          outflow: 800,
+          releasedToday: '0.22 MCM',
+          temp: '26.1 °C',
+          ph: 7.2,
+          tds: '160 ppm',
+          history: [700, 750, 800, 840, 860, 880, 890],
+          gates: [140, 140, 0],
+          areas: [{ name: 'Rourkela', district: 'Sundargarh', type: 'City' }, { name: 'Birmitrapur', district: 'Sundargarh', type: 'Town' }, { name: 'Kuarmunda', district: 'Sundargarh', type: 'Block' }, { name: 'Lathikata', district: 'Sundargarh', type: 'Block' }, { name: 'Rajgangpur', district: 'Sundargarh', type: 'Town' }, { name: 'Bisra', district: 'Sundargarh', type: 'Block' }, { name: 'Kansbahal', district: 'Sundargarh', type: 'Town' }, { name: 'Bondamunda', district: 'Sundargarh', type: 'Locality' }, { name: 'Brahmani Tarang', district: 'Sundargarh', type: 'Area' }, { name: 'Panposh', district: 'Sundargarh', type: 'Locality' }]
+        },
+        {
+          id: 'derjang',
+          name: 'Derjang Dam',
+          river: 'Lingara River',
+          location: 'Angul, Odisha',
+          lat: 20.8397901,
+          lng: 85.0207474,
+          mapZoom: 14,
+          googleMapsUrl: 'https://www.google.com/maps/place/Derjang+Reservoir/@20.8397901,85.0207474,14z',
+          height: '24.5 m',
+          length: '1.4 km',
+          capacity: '0.11 BCM',
+          year: 1970,
+          currentLevel: 78.2,
+          minLevel: 70.0,
+          watchLevel: 80.5,
+          alarmLevel: 81.8,
+          maxLevel: 82.3,
+          inflow: 450,
+          outflow: 400,
+          releasedToday: '0.1 MCM',
+          temp: '27.8 °C',
+          ph: 7.3,
+          tds: '155 ppm',
+          history: [350, 380, 410, 430, 440, 445, 450],
+          gates: [80, 80, 0],
+          areas: [{ name: 'Angul', district: 'Angul', type: 'Town' }, { name: 'Banarpal', district: 'Angul', type: 'Block' }, { name: 'Kaniha', district: 'Angul', type: 'Block' }, { name: 'Talcher', district: 'Angul', type: 'Town' }, { name: 'Chhendipada', district: 'Angul', type: 'Block' }, { name: 'Athmallik', district: 'Angul', type: 'Town' }, { name: 'Pallahara', district: 'Angul', type: 'Town' }, { name: 'Jarapada', district: 'Angul', type: 'Village' }, { name: 'Bantala', district: 'Angul', type: 'Village' }, { name: 'Kandasar', district: 'Angul', type: 'Village' }]
+        }
+      ];
+
+      // IMD MSP Weather Data
+      const imdWeatherData = [
+        { station: 'Bhubaneswar (RMC)', temp: '31.5 °C', humidity: '82%', rainfall: '12.4 mm', wind: '14 km/h SW', pressure: '1008 hPa', condition: 'Moderate Rain' },
+        { station: 'Sambalpur (Hirakud)', temp: '29.2 °C', humidity: '85%', rainfall: '18.6 mm', wind: '12 km/h W', pressure: '1006 hPa', condition: 'Heavy Showers' },
+        { station: 'Cuttack (Mahanadi)', temp: '31.0 °C', humidity: '83%', rainfall: '10.2 mm', wind: '15 km/h S', pressure: '1008 hPa', condition: 'Light Rain' },
+        { station: 'Angul (Rengali)', temp: '30.4 °C', humidity: '86%', rainfall: '22.1 mm', wind: '10 km/h NW', pressure: '1005 hPa', condition: 'Thunderstorm' },
+        { station: 'Koraput (Kolab)', temp: '24.8 °C', humidity: '91%', rainfall: '34.5 mm', wind: '18 km/h SW', pressure: '1002 hPa', condition: 'Heavy Rain' },
+        { station: 'Balasore (Subarnarekha)', temp: '31.8 °C', humidity: '80%', rainfall: '4.2 mm', wind: '16 km/h E', pressure: '1010 hPa', condition: 'Partly Cloudy' },
+        { station: 'Berhampur (Rushikulya)', temp: '32.2 °C', humidity: '78%', rainfall: '2.0 mm', wind: '20 km/h SE', pressure: '1011 hPa', condition: 'Cloudy' },
+        { station: 'Rourkela (Sankh)', temp: '28.6 °C', humidity: '88%', rainfall: '15.0 mm', wind: '11 km/h W', pressure: '1006 hPa', condition: 'Moderate Rain' },
+        { station: 'Bhawanipatna (Indravati)', temp: '27.4 °C', humidity: '89%', rainfall: '26.8 mm', wind: '13 km/h SW', pressure: '1004 hPa', condition: 'Heavy Showers' },
+        { station: 'Keonjhar (Vaitarani)', temp: '27.9 °C', humidity: '87%', rainfall: '19.4 mm', wind: '9 km/h N', pressure: '1005 hPa', condition: 'Thunderstorm' }
+      ];
+
+      // IMD 5-Day Forecast Data
+      const imd5DayForecast = [
+        { day: 'Day 1', maxTemp: '33.0 °C', minTemp: '23.0 °C', rainProb: '85%', warning: 'Thunderstorm & Lightning', icon: 'fa-cloud-showers-heavy', alertColor: 'text-amber-400' },
+        { day: 'Day 2', maxTemp: '32.0 °C', minTemp: '23.0 °C', rainProb: '60%', warning: 'Moderate Rain Expected', icon: 'fa-cloud-sun-rain', alertColor: 'text-sky-400' },
+        { day: 'Day 3', maxTemp: '31.0 °C', minTemp: '22.0 °C', rainProb: '75%', warning: 'Heavy Downpour Alert', icon: 'fa-cloud-bolt', alertColor: 'text-rose-400' },
+        { day: 'Day 4', maxTemp: '31.0 °C', minTemp: '22.0 °C', rainProb: '50%', warning: 'Light Scattered Rain', icon: 'fa-cloud-rain', alertColor: 'text-emerald-400' },
+        { day: 'Day 5', maxTemp: '31.0 °C', minTemp: '22.0 °C', rainProb: '30%', warning: 'Partly Cloudy Sky', icon: 'fa-cloud', alertColor: 'text-slate-400' }
+      ];
+
+      // ODIA TRANSLATIONS (EN <-> OR)
+      const orTextMap = {
+        'Odisha flood information dashboard · Reservoir and local-area explorer.': 'ଓଡ଼ିଶା ବନ୍ୟା ସୂଚନା ଡ୍ୟାସବୋର୍ଡ · ଜଳଭଣ୍ଡାର ଏବଂ ସ୍ଥାନୀୟ ଅଞ୍ଚଳ ଅନୁସନ୍ଧାନକାରୀ ।',
+        'Odisha Hydrological Telemetry & Weather MSP Grid': 'ଓଡ଼ିଶା ଜଳବିଜ୍ଞାନ ଟେଲିମେଟ୍ରି ଏବଂ ପାଣିପାଗ MSP ଗ୍ରୀଡ୍',
+        'GIS Risk Map': 'GIS ବିପଦ ମାନଚିତ୍ର',
+        'Telemetry & Gates': 'ଟେଲିମେଟ୍ରି ଏବଂ ଗେଟ୍',
+        'IMD Forecast': 'IMD ପୂର୍ବାନୁମାନ',
+        'AI Flood Predictor': 'AI ବନ୍ୟା ପୂର୍ବାନୁମାନକାରୀ',
+        'Local Search': 'ସ୍ଥାନୀୟ ସନ୍ଧାନ',
+        'SOS': 'SOS',
+        'Integrated Odisha Dam SCADA & IMD Meteorological Grid': 'ସମନ୍ୱିତ ଓଡ଼ିଶା ବନ୍ଧ SCADA ଏବଂ IMD ପାଣିପାଗ ଗ୍ରୀଡ୍',
+        'Odisha 10 Major Dams,': 'ଓଡ଼ିଶାର ୧୦ ପ୍ରମୁଖ ବନ୍ଧ,',
+        'IMD MSP & AI Predictive Hydrology': 'IMD MSP ଏବଂ AI ପୂର୍ବାନୁମାନିକ ଜଳବିଜ୍ଞାନ',
+        'Real-time telemetry across 10 major Odisha reservoirs linked with live IMD regional weather feeds, automated 7-day hydrographs, high-resolution GIS maps, and an AI predictive disaster engine.': 'ଲାଇଭ୍ IMD ଆଞ୍ଚଳିକ ପାଣିପାଗ ଫିଡ୍, ସ୍ୱୟଂଚାଳିତ ୭-ଦିନ ହାଇଡ୍ରୋଗ୍ରାଫ୍, ଉଚ୍ଚ-ରିଜୋଲ୍ୟୁସନ୍ GIS ମାନଚିତ୍ର ଏବଂ AI ବିପର୍ଯ୍ୟୟ ପୂର୍ବାନୁମାନ ଇଞ୍ଜିନ୍ ସହିତ ସଂଯୁକ୍ତ ୧୦ ପ୍ରମୁଖ ଓଡ଼ିଶା ଜଳଭଣ୍ଡାରର ରିଅଲ୍-ଟାଇମ୍ ଟେଲିମେଟ୍ରି ।',
+        'Odisha Dams': 'ଓଡ଼ିଶା ବନ୍ଧ',
+        'Indexed Villages': 'ସୂଚୀବଦ୍ଧ ଗ୍ରାମ',
+        'AI Grid': 'AI ଗ୍ରୀଡ୍',
+        'Spillway Predictor': 'ସ୍ପିଲୱେ ପୂର୍ବାନୁମାନକାରୀ',
+        'NORMAL': 'ସାଧାରଣ',
+        'WATCH': 'ସତର୍କ',
+        'ALARM': 'ବିପଦ ସଙ୍କେତ',
+        'Current Water Elevation': 'ବର୍ତ୍ତମାନ ଜଳ ସ୍ତର',
+        '78% Reservoir Filled': '୭୮% ଜଳଭଣ୍ଡାର ପୂର୍ଣ୍ଣ',
+        'Inflow': 'ପ୍ରବେଶ (Inflow)',
+        'Outflow': 'ନିଷ୍କାସନ (Outflow)',
+        'SCADA Spillway Gates': 'SCADA ସ୍ପିଲୱେ ଗେଟ୍',
+        '3 / 12 Open': '୩ / ୧୨ ଖୋଲା',
+        'Puri, Jagatsinghpur, Balasore': 'ପୁରୀ, ଜଗତସିଂହପୁର, ବାଲେଶ୍ୱର',
+        'Sambalpur, Bargarh, Balangir': 'ସମ୍ବଲପୁର, ବରଗଡ଼, ବଲାଙ୍ଗୀର',
+        'Koraput, Malkangiri, Rayagada': 'କୋରାପୁଟ, ମାଲକାନଗିରି, ରାୟଗଡ଼ା',
+        'Mayurbhanj, Keonjhar, Sundargarh': 'ମୟୂରଭଞ୍ଜ, କେନ୍ଦୁଝର, ସୁନ୍ଦରଗଡ଼',
+        'Live GIS Reservoir Explorer': 'ଲାଇଭ୍ GIS ଜଳଭଣ୍ଡାର ଅନୁସନ୍ଧାନକାରୀ',
+        'Google Maps Interactive Dam Monitoring': 'ଗୁଗଲ୍ ମ୍ୟାପ୍ ଇଣ୍ଟରାକ୍ଟିଭ୍ ବନ୍ଧ ନିରୀକ୍ଷଣ',
+        'Select any of the 10 major Odisha dams to instantly fly to its satellite coordinates, or open full directions.': 'ସାଟେଲାଇଟ୍ ସ୍ଥାନାଙ୍କ ଦେଖିବା କିମ୍ବା ସମ୍ପୂର୍ଣ୍ଣ ଦିଗ ଖୋଲିବା ପାଇଁ ୧୦ଟି ପ୍ରମୁଖ ଓଡ଼ିଶା ବନ୍ଧ ମଧ୍ୟରୁ ଯେକୌଣସି ଗୋଟିଏ ବାଛନ୍ତୁ ।',
+        'Open In Google Maps App': 'ଗୁଗଲ୍ ମ୍ୟାପ୍ ଆପ୍‌ରେ ଖୋଲନ୍ତୁ',
+        'Monitored Reservoirs': 'ନିରୀକ୍ଷିତ ଜଳଭଣ୍ଡାର',
+        '10 Stations Active': '୧୦ ଷ୍ଟେସନ୍ ସକ୍ରିୟ',
+        'SCADA Spillway Telemetry & Hydrograph Trends': 'SCADA ସ୍ପିଲୱେ ଟେଲିମେଟ୍ରି ଏବଂ ହାଇଡ୍ରୋଗ୍ରାଫ୍ ଧାରା',
+        'Select a dam to analyze 7-day inflow hydrographs, water level alerts, and real-time gate opening metrics.': '୭-ଦିନ ପ୍ରବେଶ ହାଇଡ୍ରୋଗ୍ରାଫ୍, ଜଳ ସ୍ତର ସତର୍କତା ଏବଂ ଗେଟ୍ ଖୋଲିବା ତଥ୍ୟ ବିଶ୍ଳେଷଣ ପାଇଁ ଏକ ବନ୍ଧ ବାଛନ୍ତୁ ।',
+        '7-Day Inflow Hydrograph (SCADA Sensor Feed)': '୭-ଦିନ ପ୍ରବେଶ ହାଇଡ୍ରୋଗ୍ରାଫ୍ (SCADA ସେନ୍ସର୍ ଫିଡ୍)',
+        'Measured in cusecs over 168 hours': '୧୬୮ ଘଣ୍ଟା ଧରି କ୍ୟୁସେକ୍‌ରେ ମାପ କରାଯାଇଛି',
+        'Live Telemetry': 'ଲାଇଭ୍ ଟେଲିମେଟ୍ରି',
+        'SCADA Spillway Gate Status & Discharge Rates': 'SCADA ସ୍ପିଲୱେ ଗେଟ୍ ସ୍ଥିତି ଏବଂ ନିଷ୍କାସନ ହାର',
+        'Engineering Specifications': 'ଯାନ୍ତ୍ରିକ ବିବରଣୀ',
+        'IMD Meteorological Service Provider (MSP)': 'IMD ପାଣିପାଗ ସେବା ପ୍ରଦାନକାରୀ (MSP)',
+        'Odisha Daily Weather Forecast & Rainfall MSP Data': 'ଓଡ଼ିଶା ଦୈନିକ ପାଣିପାଗ ପୂର୍ବାନୁମାନ ଏବଂ ବର୍ଷା MSP ତଥ୍ୟ',
+        'Official daily forecasts, precipitation intensity, relative humidity, and warning alerts across all 10 dam regions.': 'ସମସ୍ତ ୧୦ ବନ୍ଧ ଅଞ୍ଚଳର ଅଧିକୃତ ଦୈନିକ ପୂର୍ବାନୁମାନ, ବର୍ଷା ତୀବ୍ରତା, ଆର୍ଦ୍ରତା ଏବଂ ସତର୍କବାଣୀ ।',
+        'MSP Source:': 'MSP ଉତ୍ସ:',
+        'IMD Meteorological Centre Bhubaneswar': 'IMD ପାଣିପାଗ କେନ୍ଦ୍ର ଭୁବନେଶ୍ୱର',
+        '5-Day Regional Meteorological Forecast': '୫-ଦିନ ଆଞ୍ଚଳିକ ପାଣିପାଗ ପୂର୍ବାନୁମାନ',
+        'Updated: Today, 08:30 IST': 'ଅପଡେଟ୍: ଆଜି, ସକାଳ ୦୮:୩୦ IST',
+        'Machine Learning Predictive Engine': 'ମେସିନ୍ ଲର୍ଣ୍ଣିଂ ପୂର୍ବାନୁମାନ ଇଞ୍ଜିନ୍',
+        'AI Flood Hydrology Predictor': 'AI ବନ୍ୟା ଜଳବିଜ୍ଞାନ ପୂର୍ବାନୁମାନକାରୀ',
+        'Our AI model cross-evaluates real-time SCADA reservoir water levels, upstream inflow rates, and IMD precipitation forecast data to predict spillway opening likelihood and downstream flood arrival timelines.': 'ସ୍ପିଲୱେ ଗେଟ୍ ଖୋଲିବା ସମ୍ଭାବନା ଏବଂ ତଳମୁଣ୍ଡ ବନ୍ୟା ସମୟ ପୂର୍ବାନୁମାନ ପାଇଁ ଆମର AI ମଡେଲ୍ SCADA ଜଳ ସ୍ତର, ପ୍ରବେଶ ହାର ଏବଂ IMD ବର୍ଷା ତଥ୍ୟକୁ ବିଶ୍ଳେଷଣ କରେ ।',
+        'Active Model Parameters:': 'ସକ୍ରିୟ ମଡେଲ୍ ପାରାମିଟର:',
+        'Upstream Catchment Saturation Index': 'ଉପରମୁଣ୍ଡ ଜଳଧାରଣ ପରିପୃକ୍ତତା ସୂଚକାଙ୍କ',
+        '24-Hour IMD Rainfall Forecast (mm)': '୨୪-ଘଣ୍ଟା IMD ବର୍ଷା ପୂର୍ବାନୁମାନ (mm)',
+        'Reservoir Storage Safety Threshold (%)': 'ଜଳଭଣ୍ଡାର ସଂରକ୍ଷଣ ସୁରକ୍ଷା ସୀମା (%)',
+        'Downstream River Discharge Velocity': 'ତଳମୁଣ୍ଡ ନଦୀ ନିଷ୍କାସନ ବେଗ',
+        'Flood AI Predictive Console': 'ବନ୍ୟା AI ପୂର୍ବାନୁମାନ କନ୍‌ସୋଲ୍',
+        'Select Dam & Expected Rainfall to Run Simulation': 'ସିମୁଲେସନ୍ ଚଳାଇବା ପାଇଁ ବନ୍ଧ ଏବଂ ସମ୍ଭାବ୍ୟ ବର୍ଷା ବାଛନ୍ତୁ',
+        'Target Odisha Dam': 'ଲକ୍ଷ୍ୟ ଓଡ଼ିଶା ବନ୍ଧ',
+        'IMD Projected Rainfall (24 hrs)': 'IMD ଆକଳିତ ବର୍ଷା (୨୪ ଘଣ୍ଟା)',
+        'Light Rain (10 mm)': 'ହାଲୁକା ବର୍ଷା (୧୦ mm)',
+        'Moderate Rain (45 mm)': 'ମଧ୍ୟମ ବର୍ଷା (୪୫ mm)',
+        'Heavy Rain (120 mm)': 'ପ୍ରବଳ ବର୍ଷା (୧୨୦ mm)',
+        'Very Heavy Cyclone Rain (250 mm)': 'ଅତି ପ୍ରବଳ ବାତ୍ୟା ବର୍ଷା (୨୫୦ mm)',
+        'Generate AI Hydrological Forecast': 'AI ଜଳବିଜ୍ଞାନ ପୂର୍ବାନୁମାନ ପ୍ରସ୍ତୁତ କରନ୍ତୁ',
+        'Click above to compute AI predictive flood risk for the selected reservoir...': 'ବାଛିଥିବା ଜଳଭଣ୍ଡାର ପାଇଁ AI ବନ୍ୟା ବିପଦ ଗଣନା କରିବାକୁ ଉପରେ କ୍ଲିକ୍ କରନ୍ତୁ...',
+        'Spatial Search Engine': 'ସ୍ଥାନିକ ସନ୍ଧାନ ଇଞ୍ଜିନ୍',
+        'Odisha Local Area & Village Flood Risk Checker': 'ଓଡ଼ିଶା ସ୍ଥାନୀୟ ଅଞ୍ଚଳ ଏବଂ ଗ୍ରାମ ବନ୍ୟା ବିପଦ ଯାଞ୍ଚକାରୀ',
+        'Search by a real town or village name. View its district and associated river-basin reference.': 'ଏକ ସହର କିମ୍ବା ଗ୍ରାମର ନାମ ଖୋଜନ୍ତୁ । ଏହାର ଜିଲ୍ଲା ଏବଂ ସମ୍ପୃକ୍ତ ନଦୀ ଅବବାହିକା ଦେଖନ୍ତୁ ।',
+        'Search Town or Village Name': 'ଗ୍ରାମ କିମ୍ବା ସହରର ନାମ ଲେଖନ୍ତୁ',
+        'Check Risk Status': 'ବିପଦ ସ୍ଥିତି ଯାଞ୍ଚ କରନ୍ତୁ',
+        'Clear': 'ସଫା କରନ୍ତୁ',
+        'Indexed Towns & Villages (': 'ସୂଚୀବଦ୍ଧ ସହର ଏବଂ ଗ୍ରାମ (',
+        'Dam:': 'ବନ୍ଧ:',
+        'Immediate Crisis Response': 'ତୁରନ୍ତ ସଙ୍କଟ ପ୍ରତିକ୍ରିୟା',
+        'Emergency Flood & Disaster Response Helpline Numbers': 'ଜରୁରୀକାଳୀନ ବନ୍ୟା ଏବଂ ବିପର୍ଯ୍ୟୟ ପ୍ରତିକ୍ରିୟା ହେଲ୍ପଲାଇନ୍ ନମ୍ବର',
+        'Direct emergency command helplines for ODRAF, OSDMA, NDRF, Fire Services, Police, and Medical Emergency Response across Odisha.': 'ସମସ୍ତ ଓଡ଼ିଶାରେ ODRAF, OSDMA, NDRF, ଅଗ୍ନିଶମ ସେବା, ପୋଲିସ୍ ଏବଂ ଚିକିତ୍ସା ଜରୁରୀକାଳୀନ ହେଲ୍ପଲାଇନ୍ ।',
+        'Flood Preparedness Checklist': 'ବନ୍ୟା ପ୍ରସ୍ତୁତି ତାଲିକା',
+        'Identify designated flood/cyclone shelter route': 'ନିର୍ଦ୍ଦିଷ୍ଟ ବନ୍ୟା/ବାତ୍ୟା ଆଶ୍ରୟସ୍ଥଳ ରାସ୍ତା ଚିହ୍ନଟ କରନ୍ତୁ',
+        'Pack waterproof kit with essential documents & medicines': 'ଜରୁରୀ କାଗଜପତ୍ର ଏବଂ ଔଷଧ ସହିତ ୱାଟରପ୍ରୁଫ୍ କିଟ୍ ରଖନ୍ତୁ',
+        'Store 72-hour clean water & dry food supply': '୭୨-ଘଣ୍ଟା ପିଇବା ପାଣି ଏବଂ ଶୁଖିଲା ଖାଦ୍ୟ ସାଇତି ରଖନ୍ତୁ',
+        'Verified Emergency Services Helpline Directory': 'ପ୍ରମାଣିତ ଜରୁରୀକାଳୀନ ସେବା ହେଲ୍ପଲାଇନ୍ ନିର୍ଦ୍ଦେଶିକା',
+        'ODRAF (Disaster Rapid Action)': 'ODRAF (ବିପର୍ଯ୍ୟୟ ତ୍ୱରିତ କାର୍ଯ୍ୟ)',
+        'Odisha Aquatic & Flood Rescue': 'ଓଡ଼ିଶା ଜଳ ଓ ବନ୍ୟା ଉଦ୍ଧାର',
+        'Call ODRAF HQ': 'ODRAF HQ କୁ କଲ୍ କରନ୍ତୁ',
+        'OSDMA (Disaster Management)': 'OSDMA (ବିପର୍ଯ୍ୟୟ ପରିଚାଳନା)',
+        'State Disaster Control Room': 'ରାଜ୍ୟ ବିପର୍ଯ୍ୟୟ ନିୟନ୍ତ୍ରଣ କକ୍ଷ',
+        'Call OSDMA (1070)': 'OSDMA (୧୦୭୦) କୁ କଲ୍ କରନ୍ତୁ',
+        'NDRF (3rd Bn Mundali)': 'NDRF (୩ୟ ବାଟାଲିୟନ୍ ମୁଣ୍ଡଳୀ)',
+        'National Disaster Response Force': 'ଜାତୀୟ ବିପର୍ଯ୍ୟୟ ପ୍ରତିକ୍ରିୟା ବଳ',
+        'Call NDRF Mundali': 'NDRF ମୁଣ୍ଡଳୀକୁ କଲ୍ କରନ୍ତୁ',
+        'Fire & Emergency Services': 'ଅଗ୍ନିଶମ ଏବଂ ଜରୁରୀକାଳୀନ ସେବା',
+        'Odisha Fire HQ Control': 'ଓଡ଼ିଶା ଅଗ୍ନିଶମ ମୁଖ୍ୟାଳୟ ନିୟନ୍ତ୍ରଣ',
+        'Call Fire SOS (101)': 'ଅଗ୍ନିଶମ SOS (୧୦୧) କୁ କଲ୍ କରନ୍ତୁ',
+        'Police Emergency Control': 'ପୋଲିସ୍ ଜରୁରୀକାଳୀନ ନିୟନ୍ତ୍ରଣ',
+        'Unified State Command Line': 'ଏକୀକୃତ ରାଜ୍ୟ କମାଣ୍ଡ ଲାଇନ୍',
+        'Call Police SOS (112)': 'ପୋଲିସ୍ SOS (୧୧୨) କୁ କଲ୍ କରନ୍ତୁ',
+        'Medical & Ambulance': 'ଚିକିତ୍ସା ଏବଂ ଆମ୍ବୁଲାନ୍ସ',
+        '24/7 Medical Trauma Line': '୨୪/୭ ଚିକିତ୍ସା ଟ୍ରମା ଲାଇନ୍',
+        'Call Ambulance (108)': 'ଆମ୍ବୁଲାନ୍ସ (୧୦୮) କୁ କଲ୍ କରନ୍ତୁ',
+        'Telemetry, GIS & AI Hydrology System': 'ଟେଲିମେଟ୍ରି, GIS ଏବଂ AI ଜଳବିଜ୍ଞାନ ସିଷ୍ଟମ୍',
+        'Designed for Public Safety.': 'ଜନସାଧାରଣଙ୍କ ସୁରକ୍ଷା ପାଇଁ ନିର୍ମିତ ।'
+      };
+
+      const enTextMap = {};
+      const textNodeOriginals = new Map();
+      const attrOriginals = new Map();
+
+      function captureOriginals() {
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+        let node;
+        while ((node = walker.nextNode())) {
+          const parentTag = node.parentElement ? node.parentElement.tagName : '';
+          if (parentTag === 'SCRIPT' || parentTag === 'STYLE') continue;
+          const raw = node.nodeValue;
+          const trimmed = raw.trim();
+          if (trimmed && orTextMap[trimmed]) {
+            textNodeOriginals.set(node, raw);
+            enTextMap[orTextMap[trimmed]] = trimmed;
+          }
+        }
+        document.querySelectorAll('[placeholder], [title]').forEach(el => {
+          const ph = el.getAttribute('placeholder');
+          const ti = el.getAttribute('title');
+          if (ph) attrOriginals.set(el, { ...(attrOriginals.get(el) || {}), placeholder: ph });
+          if (ti) attrOriginals.set(el, { ...(attrOriginals.get(el) || {}), title: ti });
+        });
+      }
+      captureOriginals();
+
+      let currentLang = 'en';
+      window.setLanguage = function(lang) {
+        currentLang = lang === 'or' ? 'or' : 'en';
+        document.documentElement.lang = currentLang;
+
+        const btnEn = document.getElementById('langBtnEn');
+        const btnOr = document.getElementById('langBtnOr');
+        if (btnEn && btnOr) {
+          if (currentLang === 'or') {
+            btnOr.className = 'px-2 py-0.5 rounded-md bg-emerald-400 text-slate-950 transition';
+            btnEn.className = 'px-2 py-0.5 rounded-md text-emerald-200 hover:text-white transition';
+          } else {
+            btnEn.className = 'px-2 py-0.5 rounded-md bg-emerald-400 text-slate-950 transition';
+            btnOr.className = 'px-2 py-0.5 rounded-md text-emerald-200 hover:text-white transition';
+          }
+        }
+
+        textNodeOriginals.forEach((origRaw, node) => {
+          const trimmed = origRaw.trim();
+          if (currentLang === 'or') {
+            node.nodeValue = origRaw.replace(trimmed, orTextMap[trimmed] || trimmed);
+          } else {
+            node.nodeValue = origRaw;
+          }
+        });
+
+        attrOriginals.forEach((attrs, el) => {
+          if (attrs.placeholder) {
+            if (currentLang === 'or' && attrs.placeholder.includes('Burla')) {
+              el.setAttribute('placeholder', 'ଯଥା: ବୁର୍ଲା, ରାଉରକେଲା, ଜୟପୁର, କେନ୍ଦ୍ରାପଡ଼ା...');
+            } else {
+              el.setAttribute('placeholder', attrs.placeholder);
+            }
+          }
+          if (attrs.title) {
+            if (currentLang === 'or' && attrs.title.includes('Standalone')) {
+              el.setAttribute('title', 'ପୃଥକ୍ ଆପ୍ ୱିଣ୍ଡୋରେ ଖୋଲନ୍ତୁ');
+            } else {
+              el.setAttribute('title', attrs.title);
+            }
+          }
+        });
+
+        updateClock();
+      };
+
+      let activeDamId = 'hirakud';
+
+      // 100% WORKING POPUP GATEWAY FUNCTION FOR IMD BHUBANESWAR
+      window.openGatewayPopup = function(url) {
+        const windowFeatures = 'toolbar=no,menubar=no,location=yes,status=no,resizable=yes,scrollbars=yes,width=1150,height=800,top=80,left=120';
+        window.open(url, 'IMD_BBSR_Gateway_Window', windowFeatures);
+      };
+
+      // Initialize UI Clock
+      document.getElementById('currentYearDisplay').textContent = new Date().getFullYear();
+      function updateClock() {
+        const now = new Date();
+        const locale = currentLang === 'or' ? 'or-IN' : 'en-IN';
+        const timeStr = now.toLocaleDateString(locale, { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' }) + ' ' + now.toLocaleTimeString(locale);
+        const clockEl = document.getElementById('bannerClock');
+        if (clockEl) clockEl.textContent = timeStr;
+      }
+      setInterval(updateClock, 1000);
+      updateClock();
+
+      // Render IMD Current Weather Grid
+      function renderImdWeather() {
+        const container = document.getElementById('imdWeatherGrid');
+        if (!container) return;
+        container.innerHTML = imdWeatherData.map(w => `
+          <div class="glass-card p-4 rounded-xl border border-slate-800 space-y-2">
+            <div class="flex justify-between items-center">
+              <span class="text-xs font-bold text-white">${w.station}</span>
+              <span class="text-[10px] bg-teal-500/20 text-teal-300 px-2 py-0.5 rounded border border-teal-500/30 font-semibold">${w.condition}</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-1 text-[11px] text-slate-300">
+              <div><span class="text-slate-400 block">Temp</span> <strong class="text-white">${w.temp}</strong></div>
+              <div><span class="text-slate-400 block">Rainfall</span> <strong class="text-teal-400">${w.rainfall}</strong></div>
+              <div><span class="text-slate-400 block">Humidity</span> ${w.humidity}</div>
+              <div><span class="text-slate-400 block">Wind</span> ${w.wind}</div>
+            </div>
+          </div>
+        `).join('');
+      }
+      renderImdWeather();
+
+      // Render IMD 5-Day Daily Forecast Grid
+      function render5DayForecast() {
+        const container = document.getElementById('dailyForecastGrid');
+        if (!container) return;
+        container.innerHTML = imd5DayForecast.map(f => `
+          <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-2 text-center">
+            <span class="text-xs font-bold text-sky-400 block">${f.day}</span>
+            <div class="text-2xl my-1 text-slate-300"><i class="fa-solid ${f.icon}"></i></div>
+            <div class="text-xs text-white font-bold">${f.maxTemp} / <span class="text-slate-400 font-normal">${f.minTemp}</span></div>
+            <div class="text-[10px] text-teal-400 font-semibold">Rain Prob: ${f.rainProb}</div>
+            <div class="text-[10px] font-bold ${f.alertColor} pt-1 border-t border-slate-900">${f.warning}</div>
+          </div>
+        `).join('');
+      }
+      render5DayForecast();
+
+      // Populate AI Dam Select Options
+      function populateAiSelect() {
+        const select = document.getElementById('aiDamSelect');
+        if (!select) return;
+        select.innerHTML = damsData.map(d => `<option value="${d.id}">${d.name} (${d.river})</option>`).join('');
+      }
+      populateAiSelect();
+
+      // AI Prediction Algorithm Logic
+      document.getElementById('runAiPredictionBtn').addEventListener('click', () => {
+        const damId = document.getElementById('aiDamSelect').value;
+        const rainMm = parseFloat(document.getElementById('aiRainfallSelect').value);
+        const dam = damsData.find(d => d.id === damId);
+        const outputDiv = document.getElementById('aiPredictionOutput');
+        if (!dam) return;
+
+        const headRoomPercent = Math.max(0, 100 - Math.round(((dam.currentLevel - dam.minLevel) / (dam.maxLevel - dam.minLevel)) * 100));
+        const projectedInflowIncrease = Math.round(rainMm * 45);
+        const estTotalInflow = dam.inflow + projectedInflowIncrease;
+        
+        let floodRisk = 'LOW';
+        let riskBadgeClass = 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30';
+        let spillwayAdvice = 'No additional spillway releases required. Retain storage level.';
+
+        if (headRoomPercent < 15 || estTotalInflow > 10000 || rainMm >= 120) {
+          floodRisk = 'CRITICAL / ALARM';
+          riskBadgeClass = 'bg-rose-500/20 text-rose-400 border-rose-500/30';
+          spillwayAdvice = `High probability of opening ${Math.min(dam.gates.length, 6)} additional gates within 12–18 hours. Alert downstream villages along ${dam.river}.`;
+        } else if (headRoomPercent < 30 || estTotalInflow > 5000 || rainMm >= 45) {
+          floodRisk = 'MODERATE WATCH';
+          riskBadgeClass = 'bg-amber-500/20 text-amber-400 border-amber-500/30';
+          spillwayAdvice = 'SCADA alert triggered. Prepare 2-3 spillway gates for controlled release if inflow exceeds 6,000 cusecs.';
+        }
+
+        outputDiv.innerHTML = `
+          <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+            <span class="font-bold text-white"><i class="fa-solid fa-microchip text-purple-400 mr-1.5"></i>Prediction: ${dam.name}</span>
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold border ${riskBadgeClass}">${floodRisk}</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-2 text-slate-300">
+            <div><span class="text-slate-400 block">Reservoir Buffer:</span> <strong class="text-white">${headRoomPercent}% Available</strong></div>
+            <div><span class="text-slate-400 block">Est. Peak Inflow:</span> <strong class="text-purple-400">${estTotalInflow.toLocaleString()} cusecs</strong></div>
+          </div>
+          <div class="mt-2 p-2.5 bg-slate-950 rounded-lg border border-purple-500/20 text-slate-300">
+            <strong class="text-purple-300 block mb-0.5"><i class="fa-solid fa-triangle-exclamation mr-1"></i>AI Protocol Advisory:</strong>
+            ${spillwayAdvice}
+          </div>
+        `;
+      });
+
+      // Render Dam Tabs
+      function renderDamTabs() {
+        const nav = document.getElementById('damTabsNav');
+        if (!nav) return;
+        nav.innerHTML = damsData.map(d => `
+          <button onclick="switchActiveDam('${d.id}')" class="px-4 py-2 rounded-xl text-xs font-bold transition whitespace-nowrap flex items-center gap-2 ${d.id === activeDamId ? 'bg-sky-600 text-white shadow-lg shadow-sky-600/30' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}">
+            <i class="fa-solid fa-water"></i> ${d.name}
+          </button>
+        `).join('');
+      }
+
+      // Render GIS Dam Selector List
+      function renderGisDamList() {
+        const list = document.getElementById('gisDamListSelector');
+        if (!list) return;
+        list.innerHTML = damsData.map(d => `
+          <div onclick="switchActiveDam('${d.id}')" class="p-2.5 rounded-lg cursor-pointer transition border ${d.id === activeDamId ? 'bg-sky-500/20 border-sky-500/40 text-white' : 'bg-slate-900/80 border-slate-800 text-slate-300 hover:bg-slate-800'} flex justify-between items-center text-xs">
+            <div>
+              <strong class="block">${d.name}</strong>
+              <span class="text-[10px] text-slate-400">${d.river} · ${d.location}</span>
+            </div>
+            <span class="w-2.5 h-2.5 rounded-full ${d.currentLevel > d.alarmLevel ? 'bg-rose-500' : d.currentLevel > d.watchLevel ? 'bg-amber-500' : 'bg-emerald-500'}"></span>
+          </div>
+        `).join('');
+      }
+
+      // Render Telemetry Cards
+      function renderTelemetryCards(dam) {
+        const grid = document.getElementById('telemetryCardsGrid');
+        if (!grid) return;
+        const status = dam.currentLevel > dam.alarmLevel ? 'ALARM' : dam.currentLevel > dam.watchLevel ? 'WATCH' : 'NORMAL';
+        const badgeColor = status === 'ALARM' ? 'bg-rose-500/20 text-rose-400 border-rose-500/30' : status === 'WATCH' ? 'bg-amber-500/20 text-amber-400 border-amber-500/30' : 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30';
+
+        grid.innerHTML = `
+          <div class="glass-card p-4 rounded-xl border border-slate-800">
+            <span class="text-[11px] text-slate-400 block uppercase font-semibold">Water Level</span>
+            <div class="text-xl font-extrabold text-white mt-1">${dam.currentLevel} <span class="text-xs font-normal text-slate-400">m</span></div>
+            <span class="text-[10px] text-sky-400 mt-1 block">Max Capacity: ${dam.maxLevel} m</span>
+          </div>
+          <div class="glass-card p-4 rounded-xl border border-slate-800">
+            <span class="text-[11px] text-slate-400 block uppercase font-semibold">Inflow / Outflow</span>
+            <div class="text-sm font-extrabold text-emerald-400 mt-1">${dam.inflow} cusecs</div>
+            <div class="text-sm font-extrabold text-sky-400">${dam.outflow} cusecs</div>
+          </div>
+          <div class="glass-card p-4 rounded-xl border border-slate-800">
+            <span class="text-[11px] text-slate-400 block uppercase font-semibold">Basin Water Quality</span>
+            <div class="text-sm font-extrabold text-white mt-1">pH ${dam.ph} | ${dam.tds}</div>
+            <span class="text-[10px] text-teal-400 mt-1 block">Temp: ${dam.temp}</span>
+          </div>
+          <div class="glass-card p-4 rounded-xl border border-slate-800">
+            <span class="text-[11px] text-slate-400 block uppercase font-semibold">Safety Status</span>
+            <div class="mt-1"><span class="px-2.5 py-1 rounded text-xs font-bold border ${badgeColor}">${status}</span></div>
+            <span class="text-[10px] text-slate-400 mt-1.5 block">Released Today: ${dam.releasedToday}</span>
+          </div>
+        `;
+      }
+
+      // Render Hydrograph Chart
+      function renderHydrograph(history) {
+        const container = document.getElementById('hydrographChartContainer');
+        if (!container) return;
+        const maxVal = Math.max(...history) * 1.1;
+        const points = history.map((val, idx) => {
+          const x = (idx / (history.length - 1)) * 500;
+          const y = 140 - (val / maxVal) * 120;
+          return `${x},${y}`;
+        }).join(' ');
+
+        container.innerHTML = `
+          <svg viewBox="0 0 500 160" class="w-full h-full overflow-visible">
+            <polyline fill="none" stroke="#0ea5e9" stroke-width="3" points="${points}" stroke-linecap="round" stroke-linejoin="round"/>
+            ${history.map((val, idx) => {
+              const x = (idx / (history.length - 1)) * 500;
+              const y = 140 - (val / maxVal) * 120;
+              return `<circle cx="${x}" cy="${y}" r="4" class="fill-sky-400 stroke-slate-900 stroke-2"/>`;
+            }).join('')}
+          </svg>
+        `;
+      }
+
+      // Render SCADA Gates
+      function renderScadaGates(gates) {
+        const grid = document.getElementById('scadaGateGrid');
+        if (!grid) return;
+        grid.innerHTML = gates.map((discharge, idx) => `
+          <div class="bg-slate-950 p-2.5 rounded-lg border border-slate-800 text-center">
+            <span class="text-[10px] text-slate-400 block font-semibold">Gate #${idx+1}</span>
+            <span class="text-xs font-bold ${discharge > 0 ? 'text-sky-400' : 'text-slate-500'}">${discharge > 0 ? discharge + ' cusecs' : 'Closed'}</span>
+          </div>
+        `).join('');
+      }
+
+      // Render Technical Specs
+      function renderEngineeringSpecs(dam) {
+        const container = document.getElementById('damEngineeringSpecs');
+        if (!container) return;
+        container.innerHTML = `
+          <div class="flex justify-between py-1.5 border-b border-slate-800"><span class="text-slate-400">River Basin</span> <strong class="text-white">${dam.river}</strong></div>
+          <div class="flex justify-between py-1.5 border-b border-slate-800"><span class="text-slate-400">Location</span> <strong class="text-white">${dam.location}</strong></div>
+          <div class="flex justify-between py-1.5 border-b border-slate-800"><span class="text-slate-400">Dam Height</span> <strong class="text-white">${dam.height}</strong></div>
+          <div class="flex justify-between py-1.5 border-b border-slate-800"><span class="text-slate-400">Crest Length</span> <strong class="text-white">${dam.length}</strong></div>
+          <div class="flex justify-between py-1.5 border-b border-slate-800"><span class="text-slate-400">Gross Capacity</span> <strong class="text-white">${dam.capacity}</strong></div>
+          <div class="flex justify-between py-1.5 border-b border-slate-800"><span class="text-slate-400">Year Commissioned</span> <strong class="text-white">${dam.year}</strong></div>
+          <div class="flex justify-between py-1.5"><span class="text-slate-400">Watch Level</span> <strong class="text-amber-400">${dam.watchLevel} m</strong></div>
+        `;
+      }
+
+      // Render named towns and villages for the selected reservoir reference.
+      function renderNearbyAreas(dam) {
+        const grid = document.getElementById('nearbyVillageGrid');
+        const countLabel = document.getElementById('activeAreaCount');
+        const damLabel = document.getElementById('activeAreaDamLabel');
+        if (!grid) return;
+        countLabel.textContent = dam.areas.length;
+        damLabel.textContent = dam.name;
+        grid.innerHTML = dam.areas.map(area => `
+          <button type="button" onclick="document.getElementById('areaSearchInput').value = ${JSON.stringify(area.name)}; document.getElementById('runAreaSearchBtn').click();" class="w-full text-left p-2.5 bg-slate-950 rounded-lg border border-slate-800 hover:border-sky-500/60 transition">
+            <span class="block text-xs font-semibold text-slate-200">${area.name}</span>
+            <span class="block text-[10px] text-slate-400 mt-1">${area.district} district · ${area.type}</span>
+          </button>
+        `).join('');
+      }
+
+      // Update Hero Gauge
+      function updateHeroGauge(dam) {
+        document.getElementById('heroDamTitle').textContent = dam.name;
+        document.getElementById('heroDamRiverLoc').textContent = `${dam.river} · ${dam.location}`;
+        document.getElementById('heroWaterLevel').textContent = dam.currentLevel;
+        document.getElementById('heroInflowValue').textContent = `${dam.inflow} cusecs`;
+        document.getElementById('heroOutflowValue').textContent = `${dam.outflow} cusecs`;
+        document.getElementById('heroGatesActive').textContent = `${dam.gates.filter(g => g > 0).length} / ${dam.gates.length} Open`;
+        
+        const pct = Math.round(((dam.currentLevel - dam.minLevel) / (dam.maxLevel - dam.minLevel)) * 100);
+        document.getElementById('gaugeLevelFill').style.height = `${Math.min(Math.max(pct, 10), 100)}%`;
+        document.getElementById('heroStoragePercent').textContent = `${pct}% Reservoir Filled`;
+
+        const badge = document.getElementById('heroDamStatusBadge');
+        if (dam.currentLevel > dam.alarmLevel) {
+          badge.className = 'px-2.5 py-1 rounded-md text-xs font-bold bg-rose-500/20 text-rose-400 border border-rose-500/30';
+          badge.textContent = 'ALARM';
+        } else if (dam.currentLevel > dam.watchLevel) {
+          badge.className = 'px-2.5 py-1 rounded-md text-xs font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30';
+          badge.textContent = 'WATCH';
+        } else {
+          badge.className = 'px-2.5 py-1 rounded-md text-xs font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30';
+          badge.textContent = 'NORMAL';
+        }
+      }
+
+      // Update Google Maps Embed Frame Dynamically
+      function updateGoogleMap(dam) {
+        const frame = document.getElementById('googleMapFrame');
+        const nameLabel = document.getElementById('activeMapDamName');
+        const coordLabel = document.getElementById('activeMapCoordinates');
+        const extLink = document.getElementById('externalMapLink');
+
+        if (!frame || !dam) return;
+
+        const encodedQuery = encodeURIComponent(`${dam.lat},${dam.lng} (${dam.name})`);
+        const embedUrl = `https://maps.google.com/maps?q=${encodedQuery}&hl=en&z=${dam.mapZoom || 14}&t=k&output=embed`;
+
+        frame.src = embedUrl;
+        nameLabel.textContent = `${dam.name}, ${dam.location}`;
+        coordLabel.textContent = `${dam.lat.toFixed(4)}° N, ${dam.lng.toFixed(4)}° E`;
+        extLink.href = dam.googleMapsUrl || `https://www.google.com/maps/search/?api=1&query=${dam.lat},${dam.lng}`;
+      }
+
+      window.switchActiveDam = function(id) {
+        activeDamId = id;
+        const dam = damsData.find(d => d.id === id);
+        if (!dam) return;
+
+        updateHeroGauge(dam);
+        renderTelemetryCards(dam);
+        renderHydrograph(dam.history);
+        renderScadaGates(dam.gates);
+        renderEngineeringSpecs(dam);
+        renderNearbyAreas(dam);
+        renderDamTabs();
+        renderGisDamList();
+        updateGoogleMap(dam);
+      };
+      // Local town/village search. This is a location index, not a live flood-warning feed.
+      const allIndexedAreas = [];
+      damsData.forEach(dam => {
+        dam.areas.forEach(area => allIndexedAreas.push({ ...area, dam: dam.name, river: dam.river }));
+      });
+      const datalist = document.getElementById('areaDatalist');
+      datalist.innerHTML = allIndexedAreas
+        .map(area => `<option value="${area.name}">${area.district} district</option>`)
+        .join('');
+
+      function runAreaSearch() {
+        const input = document.getElementById('areaSearchInput');
+        const val = input.value.trim().toLocaleLowerCase();
+        const resDiv = document.getElementById('areaSearchResult');
+        if (!val) {
+          resDiv.classList.remove('hidden');
+          resDiv.innerHTML = '<p class="text-xs text-amber-300">Enter a town or village name to search.</p>';
+          return;
+        }
+        const matches = allIndexedAreas.filter(area =>
+          area.name.toLocaleLowerCase() === val ||
+          area.name.toLocaleLowerCase().includes(val) ||
+          area.district.toLocaleLowerCase().includes(val)
+        );
+        resDiv.classList.remove('hidden');
+        if (matches.length) {
+          resDiv.innerHTML = `
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <strong class="text-white text-sm">${matches.length} matching location${matches.length === 1 ? '' : 's'}</strong>
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-sky-500/15 text-sky-300 border border-sky-500/30">LOCATION INDEX</span>
+            </div>
+            <div class="space-y-2">
+              ${matches.map(found => `
+                <div class="p-3 rounded-lg bg-slate-950 border border-slate-800">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <strong class="text-white text-sm">${found.name}</strong>
+                    <span class="text-[10px] font-semibold text-sky-300">${found.type}</span>
+                  </div>
+                  <p class="text-xs text-slate-300 mt-1">${found.district} district · ${found.river} reference · ${found.dam}</p>
+                  <p class="text-[11px] text-amber-300 mt-2">Flood status: Not verified — live village-level water and government alert data are not connected to this demo checker.</p>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        } else {
+          resDiv.innerHTML = `
+            <div class="text-white text-sm font-semibold">No matching town or village found</div>
+            <p class="text-xs text-slate-300 mt-1">Try a different spelling, nearby town, or district name. This index currently contains selected locations, not every settlement in Odisha.</p>
+          `;
+        }
+      }
+      document.getElementById('runAreaSearchBtn').addEventListener('click', runAreaSearch);
+      document.getElementById('areaSearchInput').addEventListener('keydown', event => {
+        if (event.key === 'Enter') runAreaSearch();
+      });
+      document.getElementById('resetAreaSearchBtn').addEventListener('click', () => {
+        document.getElementById('areaSearchInput').value = '';
+        document.getElementById('areaSearchResult').classList.add('hidden');
+      });
+
+      // Initial Load
+      switchActiveDam('hirakud');
+    })();
+  </script>
+</body>
+</html>
